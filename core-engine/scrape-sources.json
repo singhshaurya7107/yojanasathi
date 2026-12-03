@@ -1,0 +1,254 @@
+[
+  {
+    "id": "pib-rss",
+    "name": "PIB India Press Releases (Govt Schemes RSS)",
+    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+    "parserType": "rss",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "myscheme",
+    "name": "MyScheme — Govt of India Portal",
+    "url": "https://www.myscheme.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "nsp",
+    "name": "National Scholarship Portal (NSP)",
+    "url": "https://scholarships.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "pmkisan",
+    "name": "PM-KISAN Farmer Portal",
+    "url": "https://pmkisan.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "pmfby",
+    "name": "PM Fasal Bima Yojana (Crop Insurance)",
+    "url": "https://pmfby.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "pmjay",
+    "name": "Ayushman Bharat PM-JAY (Healthcare)",
+    "url": "https://pmjay.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "nsap",
+    "name": "NSAP — Old Age & Social Pensions",
+    "url": "https://nsap.nic.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "pminternship",
+    "name": "PM Internship Scheme (MCA)",
+    "url": "https://pminternship.mca.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "startupindia",
+    "name": "Startup India Seed Fund Scheme",
+    "url": "https://seedfund.startupindia.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "ugc-mmttp",
+    "name": "UGC Malaviya Mission Teacher Training (MMTTP)",
+    "url": "https://mmc.ugc.ac.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Public / Education",
+    "enabled": true
+  },
+  {
+    "id": "diksha",
+    "name": "DIKSHA — PM e-Vidya National Teacher Portal",
+    "url": "https://pmevidya.education.gov.in/diksha.html",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Public / Education",
+    "enabled": true
+  },
+  {
+    "id": "icmr-sts",
+    "name": "ICMR Short-Term Studentship (Medical UG)",
+    "url": "https://www.icmr.gov.in/short-term-studentship-sts",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Research",
+    "enabled": true
+  },
+  {
+    "id": "icmr-proposals",
+    "name": "ICMR Call for Proposals & Fellowships",
+    "url": "https://www.icmr.gov.in/call-for-proposals",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Research",
+    "enabled": true
+  },
+  {
+    "id": "iitb-intern",
+    "name": "IIT Bombay Research Internships",
+    "url": "https://www.ircc.iitb.ac.in/IRCC-Webpage/IITBInternship/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "IIT / NIT / Research",
+    "enabled": true
+  },
+  {
+    "id": "iitm-sfp",
+    "name": "IIT Madras Summer Fellowship Programme",
+    "url": "https://ssp.iitm.ac.in/summer-fellowship-registration",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "IIT / NIT / Research",
+    "enabled": true
+  },
+  {
+    "id": "nptel-intern",
+    "name": "NPTEL Summer & Winter Internships (IITs/IISc)",
+    "url": "https://nptel.ac.in/internship",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "IIT / NIT / Research",
+    "enabled": true
+  },
+  {
+    "id": "nitrkl-intern",
+    "name": "NIT Rourkela Summer Internship Programme",
+    "url": "https://eapplication.nitrkl.ac.in/internship/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "IIT / NIT / Research",
+    "enabled": true
+  },
+  {
+    "id": "nitc-intern",
+    "name": "NIT Calicut Summer Internship Portal",
+    "url": "https://placement.nitc.ac.in/sip",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "IIT / NIT / Research",
+    "enabled": true
+  },
+  {
+    "id": "isro-intern",
+    "name": "ISRO Student Internships & Project Trainees",
+    "url": "https://www.isro.gov.in/InternshipAndProjects.html",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "IIT / NIT / Research",
+    "enabled": true
+  },
+  {
+    "id": "isti-intern",
+    "name": "ISTI Portal — India Science & Tech Internships",
+    "url": "https://www.indiascienceandtechnology.gov.in/listingpage/internships",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "IIT / NIT / Research",
+    "enabled": true
+  },
+  {
+    "id": "aicte-intern",
+    "name": "AICTE National Internship Portal",
+    "url": "https://internship.aicte-india.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "Public / Education",
+    "enabled": true
+  },
+  {
+    "id": "meity-intern",
+    "name": "Digital India Internship Portal (MeitY)",
+    "url": "https://intern.meity.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "aws-educate",
+    "name": "AWS Educate — Free Cloud Training & Labs",
+    "url": "https://aws.amazon.com/education/awseducate/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "Private / Big Tech",
+    "enabled": true
+  },
+  {
+    "id": "aws-academy",
+    "name": "AWS Academy — Free Educator Curriculum",
+    "url": "https://aws.amazon.com/training/awsacademy/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Private / Big Tech",
+    "enabled": true
+  },
+  {
+    "id": "google-gsoc",
+    "name": "Google Summer of Code (GSoC)",
+    "url": "https://summerofcode.withgoogle.com/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "Private / Big Tech",
+    "enabled": true
+  },
+  {
+    "id": "google-scholarships",
+    "name": "Google Build Your Future Scholarships",
+    "url": "https://www.google.com/about/careers/applications/buildyourfuture/scholarships",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "Private / Big Tech",
+    "enabled": true
+  },
+  {
+    "id": "meta-opensource",
+    "name": "Meta Open Source & Research Programs",
+    "url": "https://opensource.fb.com/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "Private / Big Tech",
+    "enabled": true
+  },
+  {
+    "id": "internshala-live",
+    "name": "Internshala Live Internships",
+    "url": "https://internshala.com/internships/",
+    "parserType": "internshala",
+    "category": "job_seeker",
+    "sector": "Private / Jobs",
+    "enabled": true
+  }
+]

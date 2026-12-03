@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  
+}
+
+model Scheme {
+  id          String     @id @default(uuid())
+  title       String
+  description String
+  category    String
+  subCategory String?
+  eligibility Json   
+  embedding   Json?    
+  link        String
+  source      String
+  status      String     @default("pending")
+  createdAt   DateTime   @default(now())
+  feedbacks   Feedback[]
+}
+
+model Feedback {
+  id        String   @id @default(uuid())
+  schemeId  String
+  scheme    Scheme   @relation(fields: [schemeId], references: [id])
+  rating    String   
+  stage     String   
+  sessionId String   
+  createdAt DateTime @default(now())
+}
+
+model AdminUser {
+  id           String @id @default(uuid())
+  username     String @unique
+  passwordHash String
+}
+
+model IngestionLog {
+  id          String   @id @default(uuid())
+  source      String
+  status      String   @default("success")
+  itemsCount  Int      @default(0)
+  details     String?
+  scannedAt   DateTime @default(now())
+}

@@ -1,0 +1,37 @@
+name: YojanaSathi Weekly Auto-Scraper
+
+on:
+  schedule:
+    # Runs every Sunday at 02:30 UTC (08:00 AM IST)
+    - cron: '30 2 * * 0'
+  workflow_dispatch: # Allows manual 1-click runs from GitHub Actions tab
+
+jobs:
+  scrape-and-ingest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install scraper dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Wake up Render backend (free-tier cold start)
+        run: |
+          echo "Waking Render API..."
+          curl -fsS --retry 5 --retry-delay 10 --max-time 60 https://yojanasathi-qid8.onrender.com/api/health
+          echo ""
+
+      - name: Run YojanaSathi Universal Scraper
+        run: |
+          python data-collection/scraper.py \
+            --auto-approve \
+            --api-base https://yojanasathi-qid8.onrender.com \
+            --pages 4 \
+            --max-ai-sites 15

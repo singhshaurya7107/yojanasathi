@@ -243,7 +243,7 @@ a {
 /* Compact Split Hero */
 .ys-hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: 20px;
   background: var(--bg-card);
@@ -251,6 +251,13 @@ a {
   border-radius: 18px;
   padding: 20px 22px;
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.ys-hero-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ys-hero-copy h1 {
@@ -696,7 +703,7 @@ a {
     padding: 12px 12px 84px;
   }
   .ys-hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 14px;
     gap: 10px;
   }

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import './index.css';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
-// Exact paths inside frontend/public/ — edit here if any filename differs
 const ASSETS = {
   logo: '/logo.png',
   hero: '/hero-banner.png',
@@ -23,15 +23,33 @@ const INDIAN_STATES = [
 ];
 
 const AUDIENCES = [
-  { id: 'student', icon: '🎓', en: 'Student', hi: 'छात्र', hintEn: 'Scholarships & IIT/NIT', hintHi: 'छात्रवृत्ति व IIT/NIT' },
-  { id: 'farmer', icon: '🌾', en: 'Farmer', hi: 'किसान', hintEn: 'PM-KISAN & Insurance', hintHi: 'पीएम-किसान व बीमा' },
+  { id: 'student', icon: '🎓', en: 'Student', hi: 'छात्र', hintEn: 'Engg, NEET & School', hintHi: 'इंजीनियरिंग, NEET, स्कूल' },
+  { id: 'farmer', icon: '🌾', en: 'Farmer', hi: 'किसान', hintEn: 'PM-KISAN & Crops', hintHi: 'पीएम-किसान व फसल' },
   { id: 'teacher', icon: '👩‍🏫', en: 'Teacher', hi: 'शिक्षक', hintEn: 'NPTEL, UGC & DIKSHA', hintHi: 'NPTEL व प्रशिक्षण' },
-  { id: 'medical', icon: '🏥', en: 'Medical', hi: 'मेडिकल', hintEn: 'Ayushman & ICMR', hintHi: 'आयुष्मान व ICMR' },
+  { id: 'medical', icon: '🏥', en: 'Medical / NEET', hi: 'मेडिकल / NEET', hintEn: 'MBBS, ICMR & Health', hintHi: 'MBBS, ICMR, आयुष्मान' },
   { id: 'senior_citizen', icon: '🧓', en: 'Senior (60+)', hi: 'वरिष्ठ (60+)', hintEn: '70+ Health & Pension', hintHi: 'मुफ्त इलाज व पेंशन' },
   { id: 'job_seeker', icon: '💼', en: 'Jobs', hi: 'नौकरी', hintEn: 'Internships & Skills', hintHi: 'इंटर्नशिप व कौशल' },
-  { id: 'working_professional', icon: '🚀', en: 'Business', hi: 'व्यापार', hintEn: 'Mudra & Startup Fund', hintHi: 'मुद्रा व स्टार्टअप' },
-  { id: 'other', icon: '🏛️', en: 'Women / All', hi: 'महिला / सभी', hintEn: 'Family, PwD & Welfare', hintHi: 'परिवार व दिव्यांग' }
+  { id: 'working_professional', icon: '🚀', en: 'Business', hi: 'व्यापार', hintEn: 'Mudra & Startup', hintHi: 'मुद्रा व स्टार्टअप' },
+  { id: 'other', icon: '🏛️', en: 'Women / PwD', hi: 'महिला / दिव्यांग', hintEn: 'Family & Welfare', hintHi: 'परिवार व कल्याण' }
 ];
+
+// Precision Sub-Track Chips so Engineers, NEET students, and Tech Teachers see ONLY their exact world!
+const SUB_TRACKS = {
+  student: [
+    { id: 'all', en: 'All Students', hi: 'सभी छात्र' },
+    { id: 'engineering', en: '⚙️ Engineering / Tech', hi: '⚙️ इंजीनियरिंग / टेक' },
+    { id: 'medical_neet', en: '🩺 NEET / MBBS', hi: '🩺 NEET / मेडिकल' },
+    { id: 'school', en: '🏫 School (6–12)', hi: '🏫 स्कूल (6–12)' }
+  ],
+  teacher: [
+    { id: 'teacher', en: 'All Teachers', hi: 'सभी शिक्षक' },
+    { id: 'tech_teacher', en: '💻 Tech / NPTEL Faculty', hi: '💻 टेक / NPTEL शिक्षक' }
+  ],
+  medical: [
+    { id: 'medical_neet', en: '🩺 NEET / MBBS Study', hi: '🩺 NEET / मेडिकल पढ़ाई' },
+    { id: 'medical', en: '🏥 Citizen Healthcare', hi: '🏥 स्वास्थ्य योजनाएं' }
+  ]
+};
 
 const TYPE_FILTERS = [
   { id: 'all', en: 'All', hi: 'सभी' },
@@ -51,54 +69,50 @@ const SPECIAL_CHIPS = [
 
 const COPY = {
   en: {
-    brandSub: 'Schemes, Courses & Jobs',
-    heroTitle: 'Schemes & Help. All in One Place.',
-    heroSub: 'Verified links, exact eligibility checks, and voice support in English & Hindi.',
-    searchPh: 'Search "hackathons", "NPTEL", "PM-KISAN", "ICMR"...',
-    speak: 'Speak',
-    listening: 'Listening...',
-    search: 'Search',
-    chooseRole: 'Tap your category',
-    browseAll: 'Browse All',
-    agePh: 'Age',
+    heroTitle: 'Schemes & Help. One Place.',
+    heroSub: 'Verified links, exact eligibility, and voice support.',
+    searchPh: 'Try "hackathons", "NEET", "NPTEL", "PM-KISAN"...',
+    search: 'Go',
+    chooseRole: 'Choose who you are',
+    filterBtn: 'Filter',
     exactTitle: 'Exact Matches',
-    alsoTitle: 'Also Eligible For You',
-    alsoSub: 'Verified opportunities that also match your profile:',
+    alsoTitle: 'Suggested & Also Eligible',
+    alsoSub: 'Related opportunities based on your profile:',
     docsApply: 'Docs & Apply',
     applyBtn: 'Open Official Site ↗',
     helper: 'Helper',
-    helperPh: 'Ask in simple words...',
+    helperPh: 'Ask simply...',
+    home: 'Home',
+    explore: 'Explore',
     saved: 'Saved',
     alerts: 'Alerts',
-    feat1Title: 'Speak or Listen in Hindi & English',
-    feat1Sub: 'Built for farmers, seniors, and students—zero typing needed.',
-    feat2Title: 'Verified Links & Document Checklist',
-    feat2Sub: 'Track required papers and share to WhatsApp in one tap.'
+    feat1Title: 'Speak or Listen (EN / हिंदी)',
+    feat1Sub: 'Tap mic to search or listen to any scheme aloud.',
+    feat2Title: 'Verified Docs & WhatsApp',
+    feat2Sub: 'Tick ready papers and share schemes in 1 tap.'
   },
   hi: {
-    brandSub: 'योजनाएं, कोर्स और नौकरी',
-    heroTitle: 'हर योजना और मदद, एक ही जगह।',
-    heroSub: 'सत्यापित लिंक, सटीक पात्रता जांच और हिंदी-अंग्रेज़ी में बोलकर खोजें।',
-    searchPh: 'खोजें "hackathons", "NPTEL", "किसान", "पेंशन"...',
-    speak: 'बोलें',
-    listening: 'सुन रहे हैं...',
+    heroTitle: 'हर योजना, एक ही जगह।',
+    heroSub: 'सत्यापित लिंक, सटीक पात्रता और बोलकर खोजने की सुविधा।',
+    searchPh: 'खोजें "hackathons", "NEET", "NPTEL", "किसान"...',
     search: 'खोजें',
-    chooseRole: 'अपनी श्रेणी चुनें',
-    browseAll: 'सभी देखें',
-    agePh: 'उम्र',
+    chooseRole: 'आप कौन हैं? चुनें',
+    filterBtn: 'फ़िल्टर',
     exactTitle: 'सटीक परिणाम',
-    alsoTitle: 'आप इनके लिए भी पात्र हैं',
+    alsoTitle: 'आपके लिए अन्य सुझाव',
     alsoSub: 'आपके प्रोफ़ाइल के अनुसार अन्य सत्यापित अवसर:',
     docsApply: 'कागज़ व लिंक',
     applyBtn: 'आधिकारिक वेबसाइट ↗',
     helper: 'मददगार',
     helperPh: 'सरल शब्दों में पूछें...',
+    home: 'होम',
+    explore: 'खोजें',
     saved: 'सहेजे',
     alerts: 'अलर्ट',
-    feat1Title: 'हिंदी और अंग्रेज़ी में बोलकर खोजें',
-    feat1Sub: 'किसानों, बुजुर्गों और छात्रों के लिए बिल्कुल आसान।',
-    feat2Title: 'सत्यापित लिंक और कागज़ों की लिस्ट',
-    feat2Sub: 'जरूरी कागज़ टिक करें और WhatsApp पर शेयर करें।'
+    feat1Title: 'हिंदी व अंग्रेज़ी में बोलें / सुनें',
+    feat1Sub: 'माइक दबाकर खोजें या किसी भी योजना को सुनें।',
+    feat2Title: 'कागज़ लिस्ट व WhatsApp शेयर',
+    feat2Sub: 'तैयार कागज़ टिक करें और 1 क्लिक में शेयर करें।'
   }
 };
 
@@ -111,6 +125,26 @@ function getSessionId() {
   return sid;
 }
 
+// Ultra-lightweight Web Audio feedback chime (zero external files, respects mute)
+function playSoftChime(enabled, freq = 660) {
+  if (!enabled || typeof window === 'undefined') return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.04, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.08);
+  } catch { /* ignore */ }
+}
+
 export default function App() {
   const [language, setLanguage] = useState('en');
   const [theme, setTheme] = useState(() => localStorage.getItem('ys_theme') || 'light');
@@ -120,15 +154,21 @@ export default function App() {
 
   const [view, setView] = useState('home'); // home | results | saved
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [subTrack, setSubTrack] = useState('all');
   const [opportunityType, setOpportunityType] = useState('all');
   const [age, setAge] = useState('');
   const [stateName, setStateName] = useState('All India');
   const [crossTags, setCrossTags] = useState([]);
   const [queryText, setQueryText] = useState('');
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const [exactMatches, setExactMatches] = useState([]);
   const [alsoEligible, setAlsoEligible] = useState([]);
+  const [totalExact, setTotalExact] = useState(0);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
   const [detectedIntent, setDetectedIntent] = useState(null);
+  const [detectedDomain, setDetectedDomain] = useState(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -143,18 +183,14 @@ export default function App() {
   const [isNewsOpen, setIsNewsOpen] = useState(false);
   const [selectedScheme, setSelectedScheme] = useState(null);
   const [feedbackMap, setFeedbackMap] = useState({});
-  const [stats, setStats] = useState({ totalSchemes: 0, trackedSources: 65 });
+  const [stats, setStats] = useState({ totalSchemes: 0, trackedSources: 61 });
 
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
-  const [activeModel, setActiveModel] = useState('YojanaSathi Helper');
+  const [activeModel, setActiveModel] = useState('Helper');
   const [chatMessages, setChatMessages] = useState([
-    {
-      sender: 'bot',
-      text: 'Namaste! Ask me anything simply—like "what should I apply for first?" or "which documents do I need?".',
-      modelLabel: 'Helper'
-    }
+    { sender: 'bot', text: 'Namaste! Ask me simply—like "best scheme for a farmer?" or "NEET medical fellowships".', modelLabel: 'Helper' }
   ]);
 
   const chatEndRef = useRef(null);
@@ -166,13 +202,8 @@ export default function App() {
     localStorage.setItem('ys_theme', theme);
   }, [theme]);
 
-  useEffect(() => {
-    localStorage.setItem('ys_saved_schemes', JSON.stringify(savedSchemes));
-  }, [savedSchemes]);
-
-  useEffect(() => {
-    localStorage.setItem('ys_checked_docs', JSON.stringify(checkedDocs));
-  }, [checkedDocs]);
+  useEffect(() => { localStorage.setItem('ys_saved_schemes', JSON.stringify(savedSchemes)); }, [savedSchemes]);
+  useEffect(() => { localStorage.setItem('ys_checked_docs', JSON.stringify(checkedDocs)); }, [checkedDocs]);
 
   useEffect(() => {
     fetch(`${API_BASE}/api/news-ticker`).then(r => r.json()).then(d => Array.isArray(d?.items) && setNewsItems(d.items)).catch(() => {});
@@ -180,9 +211,7 @@ export default function App() {
     return () => stopSpeech();
   }, []);
 
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [chatMessages, isChatOpen]);
+  useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [chatMessages, isChatOpen]);
 
   const stopSpeech = () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -209,10 +238,8 @@ export default function App() {
 
   const startVoiceInput = target => {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      alert(language === 'hi' ? 'वॉइस इनपुट Chrome/Edge में चलता है।' : 'Voice input is supported in Chrome/Edge.');
-      return;
-    }
+    if (!SpeechRec) { alert('Voice input works in Chrome / Edge.'); return; }
+    playSoftChime(voiceOn, 740);
     const rec = new SpeechRec();
     rec.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
     rec.interimResults = false;
@@ -221,7 +248,7 @@ export default function App() {
       const spoken = e.results?.[0]?.[0]?.transcript || '';
       if (target === 'search') {
         setQueryText(spoken);
-        runMatch({ categoryOverride: selectedCategory || 'all', queryOverride: spoken });
+        runMatch({ categoryOverride: selectedCategory || 'all', queryOverride: spoken, pageNum: 1 });
       } else {
         setChatInput(spoken);
       }
@@ -235,16 +262,19 @@ export default function App() {
   const toggleTag = id => setCrossTags(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
 
   const toggleSaveScheme = scheme => {
+    playSoftChime(voiceOn, 820);
     setSavedSchemes(prev => (prev.some(s => s.id === scheme.id) ? prev.filter(s => s.id !== scheme.id) : [scheme, ...prev]));
   };
 
   const toggleDocCheck = (schemeId, docName) => {
+    playSoftChime(voiceOn, 880);
     const key = `${schemeId}::${docName}`;
     setCheckedDocs(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const runMatch = async ({ categoryOverride = null, queryOverride = null, typeOverride = null } = {}) => {
+  const runMatch = async ({ categoryOverride = null, subTrackOverride = null, queryOverride = null, typeOverride = null, pageNum = 1, append = false } = {}) => {
     const cat = categoryOverride !== null ? categoryOverride : (selectedCategory || 'all');
+    const st = subTrackOverride !== null ? subTrackOverride : subTrack;
     const q = queryOverride !== null ? queryOverride : queryText;
     const oType = typeOverride !== null ? typeOverride : opportunityType;
 
@@ -258,21 +288,31 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           category: cat,
+          subTrack: st,
           age: age ? Number(age) : null,
           state: stateName === 'All India' ? '' : stateName,
           crossTags,
           freeText: q,
-          opportunityType: oType
+          opportunityType: oType,
+          page: pageNum,
+          limit: 18
         })
       });
       if (!res.ok) throw new Error('Match failed');
       const data = await res.json();
-      setExactMatches(Array.isArray(data.exactMatches) ? data.exactMatches : (data.matches || []));
-      setAlsoEligible(Array.isArray(data.alsoEligible) ? data.alsoEligible : []);
-      setDetectedIntent(data.detectedIntent || null);
+      const incoming = Array.isArray(data.exactMatches) ? data.exactMatches : (data.matches || []);
+      setExactMatches(prev => (append ? [...prev, ...incoming] : incoming));
+      setTotalExact(data.totalExact ?? incoming.length);
+      setHasMore(Boolean(data.hasMore));
+      setPage(pageNum);
+      if (!append) {
+        setAlsoEligible(Array.isArray(data.alsoEligible) ? data.alsoEligible : []);
+        setDetectedIntent(data.detectedIntent || null);
+        setDetectedDomain(data.detectedDomain || null);
+      }
       setView('results');
     } catch {
-      setErrorMsg(language === 'hi' ? 'सर्वर अभी शुरू हो रहा है, कृपया 10 सेकंड बाद फिर कोशिश करें।' : 'Server is waking up—please tap Search again in a few seconds.');
+      setErrorMsg(language === 'hi' ? 'सर्वर अभी शुरू हो रहा है—5 सेकंड बाद फिर दबाएं।' : 'Server is waking up—tap Search again in a few seconds.');
     } finally {
       setLoading(false);
     }
@@ -292,18 +332,18 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: msg,
-          formData: { category: selectedCategory || 'all', age: age ? Number(age) : null, state: stateName === 'All India' ? '' : stateName, crossTags, freeText: queryText },
-          resultsContext: exactMatches.slice(0, 8),
+          formData: { category: selectedCategory || 'all', subTrack, age: age ? Number(age) : null, state: stateName === 'All India' ? '' : stateName, crossTags, freeText: queryText },
+          resultsContext: exactMatches.slice(0, 6),
           chatHistory: nextHistory.slice(-6),
           language
         })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Chat failed');
+      if (!res.ok) throw new Error('Chat failed');
       if (data.modelLabel) setActiveModel(data.modelLabel);
       setChatMessages(p => [...p, { sender: 'bot', text: data.reply, modelLabel: data.modelLabel || 'Helper' }]);
     } catch {
-      setChatMessages(p => [...p, { sender: 'bot', text: language === 'hi' ? 'अभी संपर्क नहीं हो पाया।' : 'Helper is waking up—please try again.', modelLabel: 'Offline' }]);
+      setChatMessages(p => [...p, { sender: 'bot', text: 'Helper is waking up—try again in a moment.', modelLabel: 'Offline' }]);
     } finally {
       setChatLoading(false);
     }
@@ -311,18 +351,14 @@ export default function App() {
 
   const shareOnWhatsApp = scheme => {
     const docs = (scheme.eligibility?.requiredDocuments || []).join(', ');
-    const msg = `*${scheme.title}*\n${scheme.description}\nLast Date: ${scheme.eligibility?.deadline || 'Open'}\nDocuments: ${docs}\nOfficial Link: ${scheme.link}`;
+    const msg = `*${scheme.title}*\n${scheme.description}\nLast Date: ${scheme.eligibility?.deadline || 'Open'}\nDocuments: ${docs}\nLink: ${scheme.link}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
   const sendFeedback = async (schemeId, rating, stage = 'post_summary') => {
     setFeedbackMap(prev => ({ ...prev, [schemeId]: rating }));
     try {
-      await fetch(`${API_BASE}/api/feedback`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ schemeId, sessionId, rating, stage })
-      });
+      await fetch(`${API_BASE}/api/feedback`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ schemeId, sessionId, rating, stage }) });
     } catch { /* ignore */ }
   };
 
@@ -336,39 +372,27 @@ export default function App() {
     return (
       <article key={scheme.id} className="ys-scheme-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, alignItems: 'center' }}>
-          <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             <span className="ys-badge ys-badge-green">{(scheme.opportunityType || scheme.category).replace('_', ' ')}</span>
             <span className="ys-badge ys-badge-amber">📅 {deadline}</span>
           </div>
-          <button
-            type="button"
-            className="ys-btn"
-            style={{ minHeight: 30, padding: '2px 8px', fontSize: 12 }}
-            onClick={() => toggleSaveScheme(scheme)}
-          >
+          <button type="button" className="ys-btn" style={{ minHeight: 28, padding: '2px 8px', fontSize: 12 }} onClick={() => toggleSaveScheme(scheme)}>
             {isSaved ? '★' : '☆'}
           </button>
         </div>
 
         <h3 className="ys-scheme-title">{scheme.title}</h3>
         <p className="ys-scheme-desc">{scheme.description}</p>
-
         {firstPerk && <div className="ys-benefit-pill">✓ {firstPerk}</div>}
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: 'var(--text-muted)' }}>
-          <span>{scheme.matchReasons?.[0] ? `✓ ${scheme.matchReasons[0]}` : 'Verified Portal'}</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: 'var(--text-muted)' }}>
+          <span>{scheme.matchReasons?.[0] ? `✓ ${scheme.matchReasons[0]}` : 'Verified'}</span>
           {docs.length > 0 && <span>📋 {readyCount}/{docs.length}</span>}
         </div>
 
         <div style={{ display: 'flex', gap: 6 }}>
-          <button className="ys-btn ys-btn-primary" style={{ flex: 1 }} onClick={() => setSelectedScheme(scheme)}>
-            {t.docsApply}
-          </button>
-          <button
-            className="ys-btn ys-btn-icon"
-            title="Listen"
-            onClick={() => (isSpeaking ? stopSpeech() : speakText(scheme.eligibility?.interactiveSummary || `${scheme.title}. ${scheme.description}`))}
-          >
+          <button className="ys-btn ys-btn-primary" style={{ flex: 1 }} onClick={() => setSelectedScheme(scheme)}>{t.docsApply}</button>
+          <button className="ys-btn ys-btn-icon" onClick={() => (isSpeaking ? stopSpeech() : speakText(scheme.eligibility?.interactiveSummary || `${scheme.title}. ${scheme.description}`))}>
             {isSpeaking ? '⏹' : '🔊'}
           </button>
         </div>
@@ -376,49 +400,38 @@ export default function App() {
     );
   };
 
-  const quickQuestions = language === 'hi'
-    ? ['पहले किसमें आवेदन करूं?', 'कौन से कागज़ चाहिए?', 'आवेदन कैसे करें?']
-    : ['What to apply first?', 'Documents needed?', 'How to apply?'];
+  const activeSubTracks = SUB_TRACKS[selectedCategory] || [];
+  const activeFilterCount = (age ? 1 : 0) + (stateName !== 'All India' ? 1 : 0) + crossTags.length;
 
   const tickerLine = newsItems.length > 0
     ? newsItems.map(n => n.text).join('   •   ')
-    : 'YojanaSathi — Verified Government Schemes, Hackathons, NPTEL Courses, Internships & Farmer Support';
+    : 'YojanaSathi — Verified Schemes, Hackathons, NPTEL Courses, NEET & Farmer Support';
 
   return (
     <div className="ys-app">
-      {/* SLIM LIVE TICKER */}
+      {/* SLIM TICKER */}
       <div className="ys-ticker" role="button" tabIndex={0} onClick={() => setIsNewsOpen(true)} onKeyDown={e => e.key === 'Enter' && setIsNewsOpen(true)}>
         <span className="ys-ticker-tag">LIVE</span>
         <div className="ys-ticker-scroll"><div className="ys-ticker-text">{tickerLine}</div></div>
-        <strong style={{ fontSize: 12, color: 'var(--primary)', flexShrink: 0 }}>{t.alerts} ({newsItems.length}) ↗</strong>
+        <strong style={{ fontSize: 11.5, color: 'var(--primary)', flexShrink: 0 }}>{t.alerts} ({newsItems.length}) ↗</strong>
       </div>
 
-      {/* COMPACT HEADER WITH TRANSPARENT LOGO */}
+      {/* CLEAN TOP HEADER (NEVER WRAPS ON MOBILE) */}
       <header className="ys-header">
         <div className="ys-header-inner">
           <button className="ys-brand" onClick={() => setView('home')}>
             <span className="ys-logo-wrap">
-              <img
-                src={ASSETS.logo}
-                alt="YojanaSathi"
-                className="ys-logo-img"
-                onError={e => { e.currentTarget.style.display = 'none'; }}
-              />
+              <img src={ASSETS.logo} alt="YojanaSathi" style={{ width: 28, height: 28, objectFit: 'contain' }} onError={e => { e.currentTarget.style.display = 'none'; }} />
             </span>
-            <span>
-              <span className="ys-brand-name">YojanaSathi</span>
-              <span className="ys-brand-sub">{t.brandSub}</span>
-            </span>
+            <span className="ys-brand-name">YojanaSathi</span>
           </button>
 
           <div className="ys-nav-actions">
-            <button className="ys-btn" onClick={() => setView('saved')}>
-              ★ {savedSchemes.length}
-            </button>
+            <button className="ys-btn ys-desktop-only" onClick={() => setView('saved')}>★ {savedSchemes.length}</button>
             <button className="ys-btn ys-btn-primary" onClick={() => setLanguage(l => (l === 'en' ? 'hi' : 'en'))}>
               {language === 'en' ? 'हिंदी' : 'EN'}
             </button>
-            <button className="ys-btn ys-btn-icon" title="Voice" onClick={() => { if (isSpeaking) stopSpeech(); setVoiceOn(v => !v); }}>
+            <button className="ys-btn ys-btn-icon" title="Sound" onClick={() => { if (isSpeaking) stopSpeech(); setVoiceOn(v => !v); }}>
               {voiceOn ? '🔊' : '🔇'}
             </button>
             <button className="ys-btn ys-btn-icon" title="Theme" onClick={() => setTheme(th => (th === 'light' ? 'dark' : 'light'))}>
@@ -429,7 +442,7 @@ export default function App() {
       </header>
 
       <main className="ys-main">
-        {/* HOME VIEW — COMPACT, VISUAL, ZERO BLOAT */}
+        {/* HOME VIEW */}
         {view === 'home' && (
           <>
             <section className="ys-hero-grid">
@@ -437,7 +450,7 @@ export default function App() {
                 <h1>{t.heroTitle}</h1>
                 <p>{t.heroSub}</p>
 
-                <form className="ys-search-bar" onSubmit={e => { e.preventDefault(); runMatch({ categoryOverride: selectedCategory || 'all' }); }}>
+                <form className="ys-search-bar" onSubmit={e => { e.preventDefault(); runMatch({ categoryOverride: selectedCategory || 'all', pageNum: 1 }); }}>
                   <input
                     id="ys-main-search"
                     name="search"
@@ -447,15 +460,16 @@ export default function App() {
                     value={queryText}
                     onChange={e => setQueryText(e.target.value)}
                   />
-                  <button type="button" className="ys-btn ys-btn-soft" onClick={() => startVoiceInput('search')}>
-                    🎤 {isListening ? t.listening : t.speak}
+                  <button type="button" className="ys-btn ys-btn-soft ys-btn-icon" onClick={() => startVoiceInput('search')} title="Speak">
+                    {isListening ? '🔴' : '🎤'}
                   </button>
                   <button type="submit" className="ys-btn ys-btn-primary" disabled={loading}>
                     {loading ? '...' : t.search}
                   </button>
                 </form>
 
-                <div className="ys-chip-row">
+                {/* HORIZONTAL SCROLLABLE TYPE CHIPS (NO WRAPPING!) */}
+                <div className="ys-chip-scroll">
                   {TYPE_FILTERS.map(tf => (
                     <button
                       key={tf.id}
@@ -463,73 +477,27 @@ export default function App() {
                       className={`ys-chip ${opportunityType === tf.id ? 'active' : ''}`}
                       onClick={() => {
                         setOpportunityType(tf.id);
-                        if (tf.id !== 'all') runMatch({ categoryOverride: selectedCategory || 'all', typeOverride: tf.id });
+                        if (tf.id !== 'all') runMatch({ categoryOverride: selectedCategory || 'all', typeOverride: tf.id, pageNum: 1 });
                       }}
                     >
                       {language === 'hi' ? tf.hi : tf.en}
                     </button>
                   ))}
                 </div>
-                {errorMsg && <p style={{ color: 'var(--danger)', fontSize: 13, marginTop: 8, fontWeight: 600 }}>{errorMsg}</p>}
+                {errorMsg && <p style={{ color: 'var(--danger)', fontSize: 12.5, marginTop: 6, fontWeight: 600 }}>{errorMsg}</p>}
               </div>
 
               <div className="ys-art-stage">
-                <img
-                  src={ASSETS.hero}
-                  alt="Farmers, students, teachers, doctors, and seniors using YojanaSathi"
-                  className="ys-hero-art"
-                  onError={e => { e.currentTarget.parentElement.style.display = 'none'; }}
-                />
+                <img src={ASSETS.hero} alt="YojanaSathi Citizens" className="ys-hero-art" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
               </div>
             </section>
 
-            {/* COMPACT 1-ROW OPTIONAL PROFILE FILTER */}
-            <div className="ys-profile-strip">
-              <div className="ys-profile-inputs">
-                <input
-                  id="ys-age"
-                  name="age"
-                  className="ys-mini-input"
-                  style={{ width: 84 }}
-                  type="number"
-                  min="1"
-                  max="110"
-                  placeholder={t.agePh}
-                  value={age}
-                  onChange={e => setAge(e.target.value)}
-                />
-                <select
-                  id="ys-state"
-                  name="state"
-                  className="ys-mini-select"
-                  value={stateName}
-                  onChange={e => setStateName(e.target.value)}
-                >
-                  {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
-                </select>
-                {SPECIAL_CHIPS.map(chip => (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    className={`ys-chip ${crossTags.includes(chip.id) ? 'active' : ''}`}
-                    onClick={() => toggleTag(chip.id)}
-                  >
-                    {crossTags.includes(chip.id) ? '✓ ' : ''}{language === 'hi' ? chip.hi : chip.en}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                className="ys-btn"
-                onClick={() => { setSelectedCategory('all'); setOpportunityType('all'); runMatch({ categoryOverride: 'all', typeOverride: 'all' }); }}
-              >
-                {t.browseAll} ({stats.totalSchemes || 'All'}) →
-              </button>
-            </div>
-
-            {/* 1-TAP 8-AUDIENCE GRID */}
+            {/* PERSONA GRID + COMPACT FILTER BUTTON */}
             <div className="ys-section-head">
               <h2>{t.chooseRole}</h2>
+              <button type="button" className="ys-btn" onClick={() => setIsFilterOpen(true)}>
+                ⚙️ {t.filterBtn}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+              </button>
             </div>
 
             <div className="ys-audience-grid">
@@ -539,12 +507,15 @@ export default function App() {
                   type="button"
                   className={`ys-audience-tile ${selectedCategory === item.id ? 'selected' : ''}`}
                   onClick={() => {
+                    const defaultSub = item.id === 'medical' ? 'medical_neet' : 'all';
                     setSelectedCategory(item.id);
-                    runMatch({ categoryOverride: item.id });
+                    setSubTrack(defaultSub);
+                    setOpportunityType('all');
+                    runMatch({ categoryOverride: item.id, subTrackOverride: defaultSub, typeOverride: 'all', pageNum: 1 });
                   }}
                 >
                   <span className="ys-tile-icon">{item.icon}</span>
-                  <span>
+                  <span style={{ minWidth: 0 }}>
                     <span className="ys-tile-name">{language === 'hi' ? item.hi : item.en}</span>
                     <span className="ys-tile-hint">{language === 'hi' ? item.hintHi : item.hintEn}</span>
                   </span>
@@ -552,25 +523,19 @@ export default function App() {
               ))}
             </div>
 
-            {/* COMPACT 2-CARD VISUAL FEATURE STRIP */}
+            {/* COMPACT 2-CARD VISUAL STRIP */}
             <section className="ys-feature-grid">
               <div className="ys-feature-card">
                 <div className="ys-art-mini">
-                  <img src={ASSETS.voice} alt="Voice support" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
+                  <img src={ASSETS.voice} alt="Voice" style={{ width: 52, height: 44, objectFit: 'contain' }} onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
                 </div>
-                <div>
-                  <h3>{t.feat1Title}</h3>
-                  <p>{t.feat1Sub}</p>
-                </div>
+                <div><h3>{t.feat1Title}</h3><p>{t.feat1Sub}</p></div>
               </div>
               <div className="ys-feature-card">
                 <div className="ys-art-mini">
-                  <img src={ASSETS.docs} alt="Verified documents" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
+                  <img src={ASSETS.docs} alt="Docs" style={{ width: 52, height: 44, objectFit: 'contain' }} onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
                 </div>
-                <div>
-                  <h3>{t.feat2Title}</h3>
-                  <p>{t.feat2Sub}</p>
-                </div>
+                <div><h3>{t.feat2Title}</h3><p>{t.feat2Sub}</p></div>
               </div>
             </section>
           </>
@@ -580,53 +545,87 @@ export default function App() {
         {view === 'results' && (
           <section>
             <div className="ys-section-head" style={{ marginTop: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <button className="ys-btn" onClick={() => setView('home')}>← Home</button>
-                <h1 style={{ fontSize: 20, fontWeight: 800 }}>
-                  {t.exactTitle} ({exactMatches.length})
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                <button className="ys-btn ys-btn-icon" onClick={() => setView('home')}>←</button>
+                <h1 style={{ fontSize: 18, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {t.exactTitle} ({totalExact})
                 </h1>
-                {detectedIntent && (
-                  <span className="ys-badge ys-badge-blue">{detectedIntent.replace('_', ' ')} only</span>
-                )}
               </div>
-              <button className="ys-btn ys-btn-soft" onClick={() => setIsChatOpen(true)}>🗣️ {t.helper}</button>
+              <button className="ys-btn" onClick={() => setIsFilterOpen(true)}>
+                ⚙️ {t.filterBtn}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+              </button>
             </div>
 
-            <form className="ys-search-bar" style={{ marginBottom: 10 }} onSubmit={e => { e.preventDefault(); runMatch(); }}>
+            {/* Search Bar */}
+            <form className="ys-search-bar" onSubmit={e => { e.preventDefault(); runMatch({ pageNum: 1 }); }}>
               <input id="ys-res-search" name="resSearch" className="ys-search-input" type="text" placeholder={t.searchPh} value={queryText} onChange={e => setQueryText(e.target.value)} />
               <button type="button" className="ys-btn ys-btn-soft ys-btn-icon" onClick={() => startVoiceInput('search')}>🎤</button>
               <button type="submit" className="ys-btn ys-btn-primary">{t.search}</button>
             </form>
 
-            <div className="ys-chip-row" style={{ marginBottom: 14 }}>
+            {/* Precision Sub-Track Pills (e.g. Engineering vs NEET vs School / Tech Teacher) */}
+            {activeSubTracks.length > 0 && (
+              <div className="ys-chip-scroll">
+                {activeSubTracks.map(st => (
+                  <button
+                    key={st.id}
+                    className={`ys-chip ${subTrack === st.id ? 'active' : ''}`}
+                    onClick={() => { setSubTrack(st.id); runMatch({ subTrackOverride: st.id, pageNum: 1 }); }}
+                  >
+                    {language === 'hi' ? st.hi : st.en}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Type Pills */}
+            <div className="ys-chip-scroll" style={{ marginBottom: 10 }}>
               {TYPE_FILTERS.map(tf => (
                 <button
                   key={tf.id}
                   className={`ys-chip ${opportunityType === tf.id ? 'active' : ''}`}
-                  onClick={() => { setOpportunityType(tf.id); runMatch({ typeOverride: tf.id }); }}
+                  onClick={() => { setOpportunityType(tf.id); runMatch({ typeOverride: tf.id, pageNum: 1 }); }}
                 >
                   {language === 'hi' ? tf.hi : tf.en}
                 </button>
               ))}
             </div>
 
+            {(detectedDomain || detectedIntent) && (
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>
+                {detectedDomain && detectedDomain !== 'all' && (
+                  <span className="ys-badge ys-badge-green">Persona: {detectedDomain.replace('_', ' ')}</span>
+                )}
+                {detectedIntent && (
+                  <span className="ys-badge ys-badge-blue">Only: {detectedIntent.replace('_', ' ')}</span>
+                )}
+              </div>
+            )}
+
             {exactMatches.length === 0 ? (
-              <div className="ys-profile-strip" style={{ justifyContent: 'center', padding: 24 }}>
-                <span>No exact matches for this filter.</span>
-                <button className="ys-btn ys-btn-primary" onClick={() => { setQueryText(''); setOpportunityType('all'); runMatch({ queryOverride: '', typeOverride: 'all' }); }}>
-                  {t.browseAll}
+              <div className="ys-scheme-card" style={{ textAlign: 'center', padding: 24 }}>
+                <p style={{ fontSize: 14, marginBottom: 10 }}>No exact matches for this strict filter.</p>
+                <button className="ys-btn ys-btn-primary" onClick={() => { setQueryText(''); setOpportunityType('all'); setSubTrack('all'); runMatch({ queryOverride: '', typeOverride: 'all', subTrackOverride: 'all', pageNum: 1 }); }}>
+                  Show All in Category
                 </button>
               </div>
             ) : (
-              <div className="ys-results-grid">{exactMatches.map(renderSchemeCard)}</div>
+              <>
+                <div className="ys-results-grid">{exactMatches.map(renderSchemeCard)}</div>
+                {hasMore && (
+                  <div style={{ textAlign: 'center', marginTop: 14 }}>
+                    <button className="ys-btn" disabled={loading} onClick={() => runMatch({ pageNum: page + 1, append: true })}>
+                      {loading ? 'Loading...' : 'Load More Opportunities ↓'}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
 
             {alsoEligible.length > 0 && (
               <div className="ys-also-section">
-                <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--primary)' }}>
-                  ✨ {t.alsoTitle} ({alsoEligible.length})
-                </h2>
-                <p style={{ fontSize: 13.5, color: 'var(--text-body)', margin: '3px 0 12px' }}>{t.alsoSub}</p>
+                <h2 style={{ fontSize: 17, fontWeight: 800, color: 'var(--primary)' }}>✨ {t.alsoTitle} ({alsoEligible.length})</h2>
+                <p style={{ fontSize: 13, color: 'var(--text-body)', margin: '2px 0 10px' }}>{t.alsoSub}</p>
                 <div className="ys-results-grid">{alsoEligible.map(renderSchemeCard)}</div>
               </div>
             )}
@@ -638,11 +637,11 @@ export default function App() {
           <section>
             <div className="ys-section-head" style={{ marginTop: 0 }}>
               <h2>★ {t.saved} ({savedSchemes.length})</h2>
-              <button className="ys-btn" onClick={() => setView('home')}>← Home</button>
+              <button className="ys-btn" onClick={() => setView('home')}>← {t.home}</button>
             </div>
             {savedSchemes.length === 0 ? (
-              <div className="ys-profile-strip" style={{ justifyContent: 'center', padding: 24 }}>
-                Tap ☆ on any card to bookmark it and track your required documents.
+              <div className="ys-scheme-card" style={{ textAlign: 'center', padding: 24 }}>
+                Tap ☆ on any scheme to bookmark it and track your required documents here.
               </div>
             ) : (
               <div className="ys-results-grid">{savedSchemes.map(renderSchemeCard)}</div>
@@ -651,19 +650,53 @@ export default function App() {
         )}
       </main>
 
-      {/* SCHEME DETAILS + INTERACTIVE CHECKLIST SHEET */}
+      {/* FILTER BOTTOM SHEET (AGE / STATE / TAGS) */}
+      {isFilterOpen && (
+        <div className="ys-overlay" onClick={() => setIsFilterOpen(false)}>
+          <div className="ys-sheet" onClick={e => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+              <h2 style={{ fontSize: 18, fontWeight: 800 }}>⚙️ {t.filterBtn} Profile</h2>
+              <button className="ys-btn ys-btn-icon" onClick={() => setIsFilterOpen(false)}>✕</button>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <div>
+                <label style={{ fontSize: 12.5, fontWeight: 600, display: 'block', marginBottom: 4 }}>Age</label>
+                <input id="ys-age" name="age" className="ys-mini-input" type="number" min="1" max="110" placeholder="e.g. 21" value={age} onChange={e => setAge(e.target.value)} />
+              </div>
+              <div>
+                <label style={{ fontSize: 12.5, fontWeight: 600, display: 'block', marginBottom: 4 }}>State</label>
+                <select id="ys-state" name="state" className="ys-mini-select" value={stateName} onChange={e => setStateName(e.target.value)}>
+                  {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+              {SPECIAL_CHIPS.map(chip => (
+                <button key={chip.id} type="button" className={`ys-chip ${crossTags.includes(chip.id) ? 'active' : ''}`} onClick={() => toggleTag(chip.id)}>
+                  {crossTags.includes(chip.id) ? '✓ ' : '+ '}{language === 'hi' ? chip.hi : chip.en}
+                </button>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 8, marginTop: 18 }}>
+              <button className="ys-btn" style={{ flex: 1 }} onClick={() => { setAge(''); setStateName('All India'); setCrossTags([]); }}>Reset</button>
+              <button className="ys-btn ys-btn-primary" style={{ flex: 2 }} onClick={() => { setIsFilterOpen(false); runMatch({ pageNum: 1 }); }}>Apply Filters</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DETAILS & CHECKLIST BOTTOM SHEET */}
       {selectedScheme && (() => {
         const docs = selectedScheme.eligibility?.requiredDocuments || [];
         const ready = docs.filter(d => checkedDocs[`${selectedScheme.id}::${d}`]).length;
         return (
           <div className="ys-overlay" onClick={() => setSelectedScheme(null)}>
             <div className="ys-sheet" onClick={e => e.stopPropagation()}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
-                <h2 style={{ fontSize: 19, fontWeight: 800 }}>{selectedScheme.title}</h2>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <h2 style={{ fontSize: 18, fontWeight: 800 }}>{selectedScheme.title}</h2>
                 <button className="ys-btn ys-btn-icon" onClick={() => setSelectedScheme(null)}>✕</button>
               </div>
-              <p style={{ marginTop: 8, fontSize: 14.5, color: 'var(--text-body)' }}>{selectedScheme.description}</p>
-
+              <p style={{ marginTop: 8, fontSize: 14, color: 'var(--text-body)' }}>{selectedScheme.description}</p>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
                 <a href={selectedScheme.link} target="_blank" rel="noopener noreferrer" className="ys-btn ys-btn-primary" onClick={() => sendFeedback(selectedScheme.id, 'helpful', 'pre_redirect')}>
                   {t.applyBtn}
@@ -673,20 +706,18 @@ export default function App() {
                   🗣️ {t.helper}
                 </button>
               </div>
-
               {Array.isArray(selectedScheme.eligibility?.perks) && selectedScheme.eligibility.perks.length > 0 && (
-                <div style={{ marginTop: 16 }}>
-                  <h4 style={{ fontSize: 13.5, fontWeight: 700, marginBottom: 6 }}>Benefits</h4>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <div style={{ marginTop: 14 }}>
+                  <h4 style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Benefits</h4>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                     {selectedScheme.eligibility.perks.map((p, i) => <div key={i} className="ys-benefit-pill">✓ {p}</div>)}
                   </div>
                 </div>
               )}
-
               {docs.length > 0 && (
-                <div style={{ marginTop: 16 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                    <h4 style={{ fontSize: 13.5, fontWeight: 700 }}>Document Checklist</h4>
+                <div style={{ marginTop: 14 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <h4 style={{ fontSize: 13, fontWeight: 700 }}>Document Checklist</h4>
                     <span className="ys-badge ys-badge-green">{ready}/{docs.length} Ready</span>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -702,14 +733,6 @@ export default function App() {
                   </div>
                 </div>
               )}
-
-              <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>Accurate match?</span>
-                <div style={{ display: 'flex', gap: 6 }}>
-                  <button className={`ys-btn ${feedbackMap[selectedScheme.id] === 'helpful' ? 'ys-btn-primary' : ''}`} onClick={() => sendFeedback(selectedScheme.id, 'helpful')}>👍 Yes</button>
-                  <button className={`ys-btn ${feedbackMap[selectedScheme.id] === 'not_helpful' ? 'ys-btn-soft' : ''}`} onClick={() => sendFeedback(selectedScheme.id, 'not_helpful')}>👎 No</button>
-                </div>
-              </div>
             </div>
           </div>
         );
@@ -719,21 +742,19 @@ export default function App() {
       {isNewsOpen && (
         <div className="ys-overlay" onClick={() => setIsNewsOpen(false)}>
           <div className="ys-sheet" onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h2 style={{ fontSize: 18, fontWeight: 800 }}>🔔 Live Alerts</h2>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+              <h2 style={{ fontSize: 17, fontWeight: 800 }}>🔔 Live Alerts</h2>
               <button className="ys-btn ys-btn-icon" onClick={() => setIsNewsOpen(false)}>✕</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {newsItems.map((n, i) => (
-                <div key={n.id || i} className="ys-scheme-card" style={{ padding: 12 }}>
+                <div key={n.id || i} className="ys-scheme-card" style={{ padding: 11 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span className="ys-badge ys-badge-amber">{n.badge || 'OPEN'}</span>
-                    <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{n.deadline}</span>
+                    <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{n.deadline}</span>
                   </div>
-                  <div style={{ fontWeight: 700, fontSize: 14.5 }}>{n.title}</div>
-                  {n.link && n.link !== '#' && (
-                    <a href={n.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, fontWeight: 600 }}>Open Notice ↗</a>
-                  )}
+                  <div style={{ fontWeight: 700, fontSize: 14 }}>{n.title}</div>
+                  {n.link && n.link !== '#' && <a href={n.link} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, fontWeight: 600 }}>Open Notice ↗</a>}
                 </div>
               ))}
             </div>
@@ -741,35 +762,37 @@ export default function App() {
         </div>
       )}
 
-      {/* HELPER BOT WITH TRANSPARENT AVATAR */}
-      {!isChatOpen ? (
+      {/* DESKTOP HELPER FAB */}
+      {!isChatOpen && (
         <button className="ys-chat-fab" onClick={() => setIsChatOpen(true)}>
           <span className="ys-avatar-circle">
-            <img src={ASSETS.helper} alt="Helper" onError={e => { e.currentTarget.style.display = 'none'; }} />
+            <img src={ASSETS.helper} alt="Helper" style={{ width: 30, height: 30, objectFit: 'contain' }} onError={e => { e.currentTarget.style.display = 'none'; }} />
           </span>
           <span>{t.helper}</span>
         </button>
-      ) : (
+      )}
+
+      {/* HELPER CHAT DRAWER */}
+      {isChatOpen && (
         <aside className="ys-chat-drawer">
           <div className="ys-chat-head">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <span className="ys-avatar-circle" style={{ width: 34, height: 34 }}>
-                <img src={ASSETS.helper} alt="Helper" onError={e => { e.currentTarget.style.display = 'none'; }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span className="ys-avatar-circle" style={{ width: 32, height: 32 }}>
+                <img src={ASSETS.helper} alt="Helper" style={{ width: 26, height: 26, objectFit: 'contain' }} onError={e => { e.currentTarget.style.display = 'none'; }} />
               </span>
               <div>
-                <div style={{ fontWeight: 800, fontSize: 14.5 }}>YojanaSathi {t.helper}</div>
-                <div style={{ fontSize: 11, opacity: 0.9 }}>{activeModel}</div>
+                <div style={{ fontWeight: 800, fontSize: 14 }}>YojanaSathi {t.helper}</div>
+                <div style={{ fontSize: 10.5, opacity: 0.9 }}>{activeModel}</div>
               </div>
             </div>
             <button style={{ background: 'rgba(255,255,255,0.2)', border: 'none', color: '#fff', padding: '5px 10px', borderRadius: 8, cursor: 'pointer', fontWeight: 700 }} onClick={() => setIsChatOpen(false)}>✕</button>
           </div>
-
           <div className="ys-chat-body">
             {chatMessages.map((m, idx) => (
               <div key={idx} className={`ys-bubble ${m.sender === 'user' ? 'ys-bubble-user' : 'ys-bubble-bot'}`}>
                 <div>{m.text}</div>
                 {m.sender === 'bot' && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 11, color: 'var(--text-muted)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 5, fontSize: 11, color: 'var(--text-muted)' }}>
                     <span>{m.modelLabel}</span>
                     <button type="button" style={{ background: 'none', border: 'none', color: 'var(--secondary)', fontWeight: 700, cursor: 'pointer' }} onClick={() => (isSpeaking ? stopSpeech() : speakText(m.text))}>
                       {isSpeaking ? '⏹' : '🔊'}
@@ -781,24 +804,38 @@ export default function App() {
             {chatLoading && <div className="ys-bubble ys-bubble-bot">Checking schemes...</div>}
             <div ref={chatEndRef} />
           </div>
-
-          <div className="ys-chat-quick">
-            {quickQuestions.map((q, i) => (
-              <button key={i} className="ys-chip" onClick={() => sendChat(q)}>{q}</button>
-            ))}
-          </div>
-
           <form className="ys-chat-foot" onSubmit={e => { e.preventDefault(); sendChat(); }}>
             <button type="button" className="ys-btn ys-btn-icon" onClick={() => startVoiceInput('chat')}>🎤</button>
-            <input id="ys-chat-input" name="chatInput" className="ys-mini-input" style={{ flex: 1, height: 38 }} type="text" placeholder={t.helperPh} value={chatInput} onChange={e => setChatInput(e.target.value)} />
+            <input id="ys-chat-input" name="chatInput" className="ys-mini-input" style={{ height: 36 }} type="text" placeholder={t.helperPh} value={chatInput} onChange={e => setChatInput(e.target.value)} />
             <button type="submit" className="ys-btn ys-btn-primary" disabled={chatLoading || !chatInput.trim()}>Send</button>
           </form>
         </aside>
       )}
 
+      {/* NATIVE-APP MOBILE BOTTOM NAVIGATION BAR */}
+      <nav className="ys-bottom-nav" aria-label="Mobile navigation">
+        <button className={`ys-bnav-item ${view === 'home' && !isChatOpen ? 'active' : ''}`} onClick={() => { setIsChatOpen(false); setView('home'); }}>
+          <span className="ys-bnav-icon">🏠</span>
+          <span>{t.home}</span>
+        </button>
+        <button className={`ys-bnav-item ${view === 'results' && !isChatOpen ? 'active' : ''}`} onClick={() => { setIsChatOpen(false); if (exactMatches.length === 0) runMatch({ categoryOverride: 'all', pageNum: 1 }); else setView('results'); }}>
+          <span className="ys-bnav-icon">🔍</span>
+          <span>{t.explore}</span>
+        </button>
+        <button className={`ys-bnav-item ${view === 'saved' && !isChatOpen ? 'active' : ''}`} onClick={() => { setIsChatOpen(false); setView('saved'); }}>
+          <span className="ys-bnav-icon">★</span>
+          <span>{t.saved} ({savedSchemes.length})</span>
+        </button>
+        <button className={`ys-bnav-item ${isChatOpen ? 'active' : ''}`} onClick={() => setIsChatOpen(true)}>
+          <span className="ys-bnav-icon">🗣️</span>
+          <span>{t.helper}</span>
+        </button>
+      </nav>
+
+      {/* DESKTOP FOOTER */}
       <footer className="ys-footer">
-        <img src={ASSETS.logo} alt="" style={{ width: 20, height: 20, objectFit: 'contain', borderRadius: 4, background: '#fff', padding: 1 }} onError={e => { e.currentTarget.style.display = 'none'; }} />
-        <span>YojanaSathi · {stats.totalSchemes} Verified Schemes · {stats.trackedSources || 65} Tracked Portals</span>
+        <img src={ASSETS.logo} alt="" style={{ width: 18, height: 18, objectFit: 'contain' }} onError={e => { e.currentTarget.style.display = 'none'; }} />
+        <span>YojanaSathi · {stats.totalSchemes} Verified Schemes · {stats.trackedSources || 61} Tracked Portals</span>
       </footer>
     </div>
   );

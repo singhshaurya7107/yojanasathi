@@ -704,6 +704,75 @@ app.get('/api/stats', async (req, res) => {
   } catch { res.status(500).json({ error: 'Failed' }); }
 });
 
+
+app.post('/api/verify-links', async (req, res) => {
+  const key = process.env.INGEST_KEY;
+  if (!key || req.get('x-ingest-key') !== key) return res.status(401).json({ error: 'Unauthorized' });
+  const { updates } = req.body || {};
+  if (!Array.isArray(updates) || updates.length === 0) return res.status(400).json({ error: 'updates array required' });
+
+  let verified = 0, expired = 0, transient = 0;
+  try {
+    const ids = updates.map(u => u.id).filter(Boolean);
+    const existing = await prisma.scheme.findMany({ where: { id: { in: ids } }, select: { id: true, status: true, eligibility: true } });
+    const byId = new Map(existing.map(s => [s.id, s]));
+
+    for (const u of updates) {
+      const row = byId.get(u.id);
+      if (!row) continue;
+      const elig = (row.eligibility && typeof row.eligibility === 'object') ? { ...row.eligibility } : {};
+      const nowIso = u.verifiedAt || new Date().toISOString();
+
+      if (u.expireReason) {
+        elig.lastVerifiedAt = nowIso;
+        elig.linkStatus = u.linkStatus || 'expired';
+        if (u.httpCode) elig.linkStatusCode = u.httpCode;
+        elig.expireReason = u.expireReason;
+        elig.expiredAt = nowIso;
+        await prisma.scheme.update({ where: { id: row.id }, data: { status: 'expired', eligibility: elig } });
+        expired++;
+      } else if (u.linkStatus === 'ok') {
+        elig.lastVerifiedAt = nowIso;
+        elig.linkStatus = 'ok';
+        if (u.httpCode) elig.linkStatusCode = u.httpCode;
+        elig.failedChecks = 0;
+        delete elig.expireReason;
+        await prisma.scheme.update({ where: { id: row.id }, data: { eligibility: elig } });
+        verified++;
+      } else {
+        const fails = (Number(elig.failedChecks) || 0) + 1;
+        elig.failedChecks = fails;
+        elig.linkStatus = u.linkStatus || 'transient';
+        if (u.httpCode) elig.linkStatusCode = u.httpCode;
+        const shouldExpire = fails >= 3;
+        if (shouldExpire) {
+          elig.expireReason = `Unreachable across ${fails} consecutive checks`;
+          elig.expiredAt = nowIso;
+        }
+        await prisma.scheme.update({
+          where: { id: row.id },
+          data: { status: shouldExpire ? 'expired' : row.status, eligibility: elig }
+        });
+        if (shouldExpire) expired++; else transient++;
+      }
+    }
+
+    invalidateSchemesCache();
+    await prisma.ingestionLog.create({
+      data: {
+        source: 'link-deadline-checker',
+        status: 'success',
+        itemsCount: verified + expired,
+        details: `Verified live: ${verified}, Auto-expired: ${expired}, Transient retry: ${transient}`
+      }
+    }).catch(() => {});
+
+    res.json({ ok: true, verified, expired, transient });
+  } catch (err) {
+    res.status(500).json({ error: 'Verification update failed', detail: err.message });
+  }
+});
+
 app.post('/api/ingest', async (req, res) => {
   const key = process.env.INGEST_KEY;
   if (!key || req.get('x-ingest-key') !== key) return res.status(401).json({ error: 'Unauthorized' });

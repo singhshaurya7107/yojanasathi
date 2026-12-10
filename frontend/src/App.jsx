@@ -1,3 +1,4 @@
+import { schemePath } from './slug.js';
 import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import './index.css';
@@ -362,8 +363,7 @@ export default function App() {
   };
 
   const shareOnWhatsApp = scheme => {
-    const docs = (scheme.eligibility?.requiredDocuments || []).join(', ');
-    const msg = `*${scheme.title}*\n${scheme.description}\nLast Date: ${scheme.eligibility?.deadline || 'Open'}\nDocuments: ${docs}\nLink: ${scheme.link}`;
+    const msg = `${scheme.title}\n${window.location.origin}${schemePath(scheme)}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -403,7 +403,7 @@ export default function App() {
         </div>
 
         <div style={{ display: 'flex', gap: 6 }}>
-          <button className="ys-btn ys-btn-primary" style={{ flex: 1 }} onClick={() => setSelectedScheme(scheme)}>{t.docsApply}</button>
+          <button className="ys-btn ys-btn-primary" style={{ flex: 1 }} onClick={() => window.location.assign(schemePath(scheme))}>{t.docsApply}</button>
           <button className="ys-btn ys-btn-icon" onClick={() => (isSpeaking ? stopSpeech() : speakText(scheme.eligibility?.interactiveSummary || `${scheme.title}. ${scheme.description}`))}>
             {isSpeaking ? '⏹' : '🔊'}
           </button>

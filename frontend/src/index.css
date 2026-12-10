@@ -764,3 +764,15 @@ a {
     line-height: 1;
   }
 }
+
+/* Professional pass: one typeface for Hindi and English, calmer surfaces, larger touch targets */
+:root { --font-sans: 'Mukta', system-ui, sans-serif; --radius: 10px; }
+body { font-size: 16px; line-height: 1.5; }
+.ys-btn, .ys-chip { min-height: 44px; }
+.ys-search-input { font-size: 16px; }
+.ys-audience-tile { min-height: 76px; box-shadow: none; text-align: left; }
+.ys-audience-tile.selected { border-color: var(--primary); background: var(--primary-soft); }
+.ys-tile-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--primary-soft); color: var(--primary); }
+.ys-tile-name { font-size: 16px; }
+.ys-tile-hint { font-size: 13px; white-space: normal; }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }

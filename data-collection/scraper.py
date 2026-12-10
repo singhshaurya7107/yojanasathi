@@ -229,7 +229,7 @@ def scrape_html_page_via_ai(session: requests.Session, ingest_url: str, src: Dic
                 "sourceUrl": src["url"],
                 "defaultCategory": src.get("category", "other"),
                 "rawUnstructuredText": combined[:11500],
-                "autoApprove": auto_approve,
+                "autoApprove": False,  # AI-extracted entries always wait in Admin pending for review
             },
             timeout=45,
         )

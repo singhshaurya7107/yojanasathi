@@ -1,23 +1,23 @@
-&lt;p align=&quot;center&quot;&gt;
-  &lt;img src=&quot;frontend/public/logo.png&quot; alt=&quot;YojanaSathi Logo&quot; width=&quot;84&quot; /&gt;
-&lt;/p&gt;
+<p align="center">
+<img src="frontend/public/logo.png" alt="YojanaSathi Logo" width="84" />
+</p>
 
-&lt;h1 align=&quot;center&quot;&gt;YojanaSathi&lt;/h1&gt;
+<h1 align="center">YojanaSathi</h1>
 
-&lt;p align=&quot;center&quot;&gt;
-  &lt;strong&gt;Verified Government Schemes, Scholarships, Hackathons, Courses &amp;amp; Opportunities — All in One Place.&lt;/strong&gt;
-&lt;/p&gt;
+<p align="center">
+<strong>Verified Government Schemes, Scholarships, Hackathons, Courses &amp; Opportunities — All in One Place.</strong>
+</p>
 
-&lt;p align=&quot;center&quot;&gt;
-  &lt;a href=&quot;https://yojanasathi.ssingh7.workers.dev/&quot;&gt;&lt;strong&gt;Live Website ↗&lt;/strong&gt;&lt;/a&gt; ·
-  &lt;a href=&quot;https://www.google.com/search?q=https://yojanasathi-qid8.onrender.com/api/health&quot;&gt;API Health&lt;/a&gt; ·
-  &lt;a href=&quot;#tech-stack&quot;&gt;Tech Stack&lt;/a&gt; ·
-  &lt;a href=&quot;#local-setup&quot;&gt;Run Locally&lt;/a&gt;
-&lt;/p&gt;
+<p align="center">
+<a href="https://yojanasathi.ssingh7.workers.dev/"><strong>Live Website ↗</strong></a> ·
+<a href="https://www.google.com/search?q=https://yojanasathi-qid8.onrender.com/api/health">API Health</a> ·
+<a href="#tech-stack">Tech Stack</a> ·
+<a href="#local-setup">Run Locally</a>
+</p>
 
-&lt;p align=&quot;center&quot;&gt;
-  &lt;img src=&quot;frontend/public/hero-banner.png&quot; alt=&quot;YojanaSathi for Farmers, Students, Teachers, Doctors, and Senior Citizens&quot; width=&quot;680&quot; /&gt;
-&lt;/p&gt;
+<p align="center">
+<img src="frontend/public/hero-banner.png" alt="YojanaSathi for Farmers, Students, Teachers, Doctors, and Senior Citizens" width="680" />
+</p>
 
 ---
 

@@ -20,7 +20,8 @@ export default {
     const title = `${s.title} | YojanaSathi`;
     const desc = String(s.description).slice(0, 180);
     const canonical = url.origin + schemePath(s);
-    const meta = Object.entries({ 'og:title': s.title, 'og:description': desc, 'og:url': canonical, 'og:type': 'article', 'og:site_name': 'YojanaSathi' })
+    const ogImg = `${url.origin}/hero-banner.png`;
+    const meta = Object.entries({ 'og:title': s.title, 'og:description': desc, 'og:url': canonical, 'og:image': ogImg, 'og:type': 'article', 'og:site_name': 'YojanaSathi', 'twitter:card': 'summary_large_image' })
       .map(([k, v]) => `<meta property="${k}" content="${esc(v)}">`).join('');
     const data = JSON.stringify(s).replace(/</g, '\\u003c');
     return new HTMLRewriter()

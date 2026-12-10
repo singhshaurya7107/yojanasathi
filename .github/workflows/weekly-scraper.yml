@@ -29,6 +29,8 @@ jobs:
           echo ""
 
       - name: Run YojanaSathi Universal Scraper
+        env:
+          INGEST_KEY: ${{ secrets.INGEST_KEY }}
         run: |
           python data-collection/scraper.py \
             --auto-approve \

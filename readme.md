@@ -94,4 +94,4 @@ python scraper.py --mode all --auto-approve
 
 ## Author
 
-Designed, architected, and built solo by **Shaurya Singh** ([@singhshaurya7107](https://github.com/singhshaurya7107)) — end-to-end across frontend, mobile UX, backend API, PostgreSQL schema, multi-LLM failover routing, and automated web scraping.
+([@singhshaurya7107](https://github.com/singhshaurya7107)) — end-to-end across frontend, mobile UX, backend API, PostgreSQL schema, multi-LLM failover routing, and automated web scraping.

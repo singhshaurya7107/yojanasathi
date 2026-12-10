@@ -1,67 +1,262 @@
 import { useEffect, useState } from 'react';
+import {
+  ArrowLeft, Calendar, CheckCircle2, ExternalLink, FileCheck2,
+  Globe, Moon, Share2, ShieldAlert, ShieldCheck, Square, Sun, Users, Volume2
+} from 'lucide-react';
 import { schemePath, idFromPath } from './slug.js';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const DOCS_KEY = 'ys_checked_docs';
+
 const T = {
-  en: { home: 'All schemes', who: 'Who can apply', docs: 'Documents you need', last: 'Last date', listen: 'Listen', stop: 'Stop', share: 'Share on WhatsApp', open: 'Open application website', check: 'Check details on this website before applying. Never pay anyone to apply for you.', gone: 'This scheme is no longer listed.', wait: 'Loading…', fail: 'Could not load. Check your internet and reload.' },
-  hi: { home: 'सभी योजनाएं', who: 'कौन आवेदन कर सकता है', docs: 'ज़रूरी कागज़', last: 'आखिरी तारीख', listen: 'सुनें', stop: 'रोकें', share: 'WhatsApp पर भेजें', open: 'आवेदन वेबसाइट खोलें', check: 'आवेदन से पहले इस वेबसाइट पर जानकारी जांचें। आवेदन के लिए किसी को पैसे न दें।', gone: 'यह योजना अब सूची में नहीं है।', wait: 'खुल रहा है…', fail: 'नहीं खुला। इंटरनेट जांचकर दोबारा खोलें।' }
+  en: {
+    home: 'All Schemes',
+    who: 'Who Can Apply',
+    docs: 'Documents Checklist',
+    docsSub: 'Tap each document you already have ready',
+    ready: (a, b) => `${a} of ${b} ready`,
+    last: 'Deadline',
+    source: 'Official Portal',
+    verified: d => `Verified live ${d}`,
+    listen: 'Listen Aloud',
+    stop: 'Stop Audio',
+    share: 'Share on WhatsApp',
+    open: 'Apply on Official Website',
+    check: 'Confirm final details on this official portal before applying. Never pay any agent to apply.',
+    gone: 'This scheme is no longer active or has been removed.',
+    wait: 'Loading scheme details…',
+    fail: 'Could not load right now. Please check your internet and reload.',
+    openOngoing: 'Open / Ongoing'
+  },
+  hi: {
+    home: 'सभी योजनाएं',
+    who: 'कौन आवेदन कर सकता है',
+    docs: 'ज़रूरी कागज़ात की सूची',
+    docsSub: 'जो कागज़ आपके पास तैयार हैं उन पर टिक करें',
+    ready: (a, b) => `${b} में से ${a} तैयार`,
+    last: 'आखिरी तारीख',
+    source: 'आधिकारिक वेबसाइट',
+    verified: d => `जांचा गया: ${d}`,
+    listen: 'सुनें (आवाज़ में)',
+    stop: 'आवाज़ रोकें',
+    share: 'WhatsApp पर भेजें',
+    open: 'आधिकारिक वेबसाइट खोलें',
+    check: 'आवेदन से पहले इस आधिकारिक वेबसाइट पर पूरी जानकारी जांच लें। आवेदन के लिए किसी को पैसे न दें।',
+    gone: 'यह योजना अब सक्रिय नहीं है या हटा दी गई है।',
+    wait: 'योजना की जानकारी खुल रही है…',
+    fail: 'अभी लोड नहीं हो सका। इंटरनेट जांचकर दोबारा खोलें।',
+    openOngoing: 'खुला है / चालू'
+  }
 };
-const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+
+const read = (k, d) => {
+  try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; }
+};
+
+function formatVerifiedDate(iso, lang) {
+  if (!iso) return null;
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return null;
+  const diffDays = Math.floor((Date.now() - dt.getTime()) / 86400000);
+  if (diffDays <= 0) return lang === 'hi' ? 'आज' : 'today';
+  if (diffDays === 1) return lang === 'hi' ? 'कल' : 'yesterday';
+  if (diffDays < 30) return lang === 'hi' ? `${diffDays} दिन पहले` : `${diffDays}d ago`;
+  return dt.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
 
 export default function SchemePage() {
   const id = idFromPath(window.location.pathname);
   const [s, setS] = useState(window.__SCHEME__ || null);
   const [status, setStatus] = useState(id ? 'wait' : 'gone');
   const [lang, setLang] = useState(() => read('ys_lang', 'en'));
+  const [theme, setTheme] = useState(() => localStorage.getItem('ys_theme') || 'light');
   const [checked, setChecked] = useState(() => read(DOCS_KEY, {}));
   const [speaking, setSpeaking] = useState(false);
-  const t = T[lang];
+  const t = T[lang] || T.en;
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', localStorage.getItem('ys_theme') || 'light');
-    if (id) fetch(`${API}/api/schemes/${id}`).then(async r => {
-      if (r.status === 404) { setS(null); setStatus('gone'); }
-      else if (r.ok) setS(await r.json());
-      else setStatus('fail');
-    }).catch(() => setStatus('fail'));
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('ys_theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    if (id) {
+      fetch(`${API}/api/schemes/${id}`).then(async r => {
+        if (r.status === 404) { setS(null); setStatus('gone'); }
+        else if (r.ok) setS(await r.json());
+        else setStatus('fail');
+      }).catch(() => setStatus('fail'));
+    }
     return () => window.speechSynthesis?.cancel();
   }, [id]);
 
-  if (!s) return <main className="ys-detail"><p>{t[status]}</p><a href="/">{t.home}</a></main>;
+  const toggleLang = () => {
+    const next = lang === 'en' ? 'hi' : 'en';
+    setLang(next);
+    localStorage.setItem('ys_lang', JSON.stringify(next));
+  };
+
+  if (!s) {
+    return (
+      <div className="ys-detail-shell">
+        <header className="ys-detail-topbar">
+          <a className="ys-detail-back" href="/"><ArrowLeft size={18} /> {t.home}</a>
+          <button type="button" className="ys-btn ys-btn-sm" onClick={toggleLang}>{lang === 'en' ? 'हिंदी' : 'English'}</button>
+        </header>
+        <main className="ys-detail">
+          <div className="ys-detail-card" style={{ textAlign: 'center', padding: '36px 20px' }}>
+            <p style={{ fontSize: 17, marginBottom: 16 }}>{t[status]}</p>
+            <a className="ys-btn ys-btn-primary" href="/">{t.home}</a>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   const e = s.eligibility || {};
-  const docs = e.requiredDocuments || [];
-  const link = /^https?:\/\//i.test(s.link) ? s.link : null;
-  const host = (() => { try { return link ? new URL(link).hostname : ''; } catch { return ''; } })();
-  const who = [e.state, e.minAge && `Age ${e.minAge}+`, e.maxAge && `Age up to ${e.maxAge}`, ...(e.eligibleRoles || [])].filter(Boolean).join(', ');
-  const toggle = d => setChecked(prev => {
+  const docs = Array.isArray(e.requiredDocuments) ? e.requiredDocuments : [];
+  const readyCount = docs.filter(d => checked[`${s.id}::${d}`]).length;
+  const pct = docs.length ? Math.round((readyCount / docs.length) * 100) : 0;
+  const link = /^https?:\/\//i.test(s.link || '') ? s.link : null;
+  const host = (() => { try { return link ? new URL(link).hostname.replace(/^www\./, '') : ''; } catch { return ''; } })();
+  const verifiedLabel = formatVerifiedDate(e.lastVerifiedAt, lang);
+  const who = [
+    e.state && e.state !== 'All India' ? e.state : null,
+    e.minAge ? `Age ${e.minAge}+` : null,
+    e.maxAge ? `Up to ${e.maxAge} yrs` : null,
+    ...(Array.isArray(e.eligibleRoles) ? e.eligibleRoles.map(r => String(r).replace(/_/g, ' ')) : [])
+  ].filter(Boolean).join(' • ');
+
+  const toggleDoc = d => setChecked(prev => {
     const next = { ...prev, [`${s.id}::${d}`]: !prev[`${s.id}::${d}`] };
     localStorage.setItem(DOCS_KEY, JSON.stringify(next));
     return next;
   });
+
   const listen = () => {
     window.speechSynthesis.cancel();
     if (speaking) return setSpeaking(false);
     const u = new SpeechSynthesisUtterance([s.title, s.description, ...docs].join('. '));
-    u.lang = /[\u0900-\u097F]/.test(s.description) ? 'hi-IN' : 'en-IN';
+    u.lang = /[\u0900-\u097F]/.test(s.description || '') ? 'hi-IN' : 'en-IN';
     u.onend = () => setSpeaking(false);
+    u.onerror = () => setSpeaking(false);
     window.speechSynthesis.speak(u);
     setSpeaking(true);
   };
-  const share = `https://wa.me/?text=${encodeURIComponent(`${s.title}\n${window.location.origin}${schemePath(s)}`)}`;
+
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${s.title}\n${window.location.origin}${schemePath(s)}`)}`;
 
   return (
-    <main className="ys-detail">
-      <nav><a href="/">{t.home}</a><button className="ys-btn" onClick={() => { const l = lang === 'en' ? 'hi' : 'en'; setLang(l); localStorage.setItem('ys_lang', JSON.stringify(l)); }}>{lang === 'en' ? 'हिंदी' : 'English'}</button></nav>
-      <h1>{s.title}</h1>
-      {'speechSynthesis' in window && <button className="ys-btn" onClick={listen}>🔊 {speaking ? t.stop : t.listen}</button>}
-      <p>{s.description}</p>
-      {e.deadline && <p><strong>{t.last}: {e.deadline}</strong></p>}
-      {who && <><h2>{t.who}</h2><p>{who}</p></>}
-      {docs.length > 0 && <><h2>{t.docs}</h2>{docs.map(d => <label key={d}><input type="checkbox" checked={!!checked[`${s.id}::${d}`]} onChange={() => toggle(d)} />{d}</label>)}</>}
-      {link && <><a className="ys-btn ys-btn-primary" href={link} target="_blank" rel="noopener noreferrer">{t.open}</a><small>{host ? `${host}. ` : ''}{t.check}</small></>}
-      <a className="ys-btn" href={share} target="_blank" rel="noopener noreferrer">{t.share}</a>
-    </main>
+    <div className="ys-detail-shell">
+      <header className="ys-detail-topbar">
+        <a className="ys-detail-back" href="/"><ArrowLeft size={18} /> <span>{t.home}</span></a>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <button type="button" className="ys-btn ys-btn-sm" onClick={toggleLang}>
+            {lang === 'en' ? 'हिंदी' : 'English'}
+          </button>
+          <button
+            type="button"
+            className="ys-btn ys-btn-icon"
+            aria-label="Toggle theme"
+            onClick={() => setTheme(th => (th === 'dark' ? 'light' : 'dark'))}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+        </div>
+      </header>
+
+      <main className="ys-detail">
+        <section className="ys-detail-hero">
+          <div className="ys-detail-badges">
+            <span className="ys-badge ys-badge-green">{String(s.category || 'scheme').replace(/_/g, ' ')}</span>
+            {verifiedLabel ? (
+              <span className="ys-badge ys-badge-verified">
+                <ShieldCheck size={14} /> {t.verified(verifiedLabel)}
+              </span>
+            ) : host ? (
+              <span className="ys-badge ys-badge-blue">
+                <Globe size={14} /> {host}
+              </span>
+            ) : null}
+          </div>
+
+          <h1>{s.title}</h1>
+          <p className="ys-detail-desc">{s.description}</p>
+
+          {'speechSynthesis' in window && (
+            <button type="button" className={`ys-btn ys-audio-btn ${speaking ? 'is-playing' : ''}`} onClick={listen}>
+              {speaking ? <Square size={16} /> : <Volume2 size={18} />}
+              <span>{speaking ? t.stop : t.listen}</span>
+            </button>
+          )}
+        </section>
+
+        <section className="ys-detail-facts">
+          <div className="ys-fact-tile">
+            <span className="ys-fact-label"><Calendar size={15} /> {t.last}</span>
+            <strong className="ys-fact-val">{e.deadline || t.openOngoing}</strong>
+          </div>
+          {host && (
+            <div className="ys-fact-tile">
+              <span className="ys-fact-label"><Globe size={15} /> {t.source}</span>
+              <strong className="ys-fact-val">{host}</strong>
+            </div>
+          )}
+          {who && (
+            <div className="ys-fact-tile ys-fact-wide">
+              <span className="ys-fact-label"><Users size={15} /> {t.who}</span>
+              <strong className="ys-fact-val" style={{ textTransform: 'capitalize' }}>{who}</strong>
+            </div>
+          )}
+        </section>
+
+        {docs.length > 0 && (
+          <section className="ys-detail-card">
+            <div className="ys-docs-head">
+              <div>
+                <h2><FileCheck2 size={19} /> {t.docs}</h2>
+                <p className="ys-docs-sub">{t.docsSub}</p>
+              </div>
+              <span className="ys-docs-count">{t.ready(readyCount, docs.length)}</span>
+            </div>
+            <div className="ys-progress-track" aria-hidden="true">
+              <div className="ys-progress-fill" style={{ width: `${pct}%` }} />
+            </div>
+            <div className="ys-docs-list">
+              {docs.map(d => {
+                const isDone = !!checked[`${s.id}::${d}`];
+                return (
+                  <label key={d} className={`ys-doc-row ${isDone ? 'is-done' : ''}`}>
+                    <input type="checkbox" checked={isDone} onChange={() => toggleDoc(d)} />
+                    <CheckCircle2 size={19} className="ys-doc-check" aria-hidden="true" />
+                    <span>{d}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        <section className="ys-detail-actions">
+          {link && (
+            <a className="ys-btn ys-btn-primary ys-cta-lg" href={link} target="_blank" rel="noopener noreferrer">
+              <span>{t.open}</span>
+              <ExternalLink size={18} />
+            </a>
+          )}
+          <a className="ys-btn ys-btn-wa ys-cta-lg" href={shareUrl} target="_blank" rel="noopener noreferrer">
+            <Share2 size={18} />
+            <span>{t.share}</span>
+          </a>
+        </section>
+
+        {link && (
+          <aside className="ys-safety-note">
+            <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+            <p>{host ? `${host} — ` : ''}{t.check}</p>
+          </aside>
+        )}
+      </main>
+    </div>
   );
 }

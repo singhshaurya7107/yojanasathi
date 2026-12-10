@@ -681,6 +681,18 @@ app.post('/api/feedback', async (req, res) => {
   catch { res.status(500).json({ error: 'Failed' }); }
 });
 
+const PUBLIC_FIELDS = { id: true, title: true, description: true, category: true, eligibility: true, link: true, createdAt: true };
+app.get('/api/schemes', async (req, res) => {
+  try { res.json(await prisma.scheme.findMany({ where: { status: 'approved' }, select: PUBLIC_FIELDS })); }
+  catch { res.status(500).json({ error: 'Failed' }); }
+});
+app.get('/api/schemes/:id', async (req, res) => {
+  try {
+    const s = await prisma.scheme.findFirst({ where: { id: req.params.id, status: 'approved' }, select: PUBLIC_FIELDS });
+    return s ? res.json(s) : res.status(404).json({ error: 'Not found' });
+  } catch { res.status(500).json({ error: 'Failed' }); }
+});
+
 app.get('/api/stats', async (req, res) => {
   try {
     const [helpfulCount, totalSchemes, pendingSchemes] = await Promise.all([

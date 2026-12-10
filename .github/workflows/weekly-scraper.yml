@@ -1,13 +1,13 @@
-name: YojanaSathi Weekly Auto-Scraper
+name: YojanaSathi Auto-Scraper & Link Checker
 
 on:
   schedule:
-    # Runs every Sunday at 02:30 UTC (08:00 AM IST)
-    - cron: '30 2 * * 0'
+    # Runs every Sunday and Wednesday at 02:30 UTC (08:00 AM IST)
+    - cron: '30 2 * * 0,3'
   workflow_dispatch: # Allows manual 1-click runs from GitHub Actions tab
 
 jobs:
-  scrape-and-ingest:
+  scrape-and-verify:
     runs-on: ubuntu-latest
 
     steps:
@@ -28,7 +28,7 @@ jobs:
           curl -fsS --retry 5 --retry-delay 10 --max-time 60 https://yojanasathi-qid8.onrender.com/api/health
           echo ""
 
-      - name: Run YojanaSathi Universal Scraper
+      - name: Run YojanaSathi Universal Scraper (AI scrapes stay Pending)
         env:
           INGEST_KEY: ${{ secrets.INGEST_KEY }}
         run: |
@@ -37,3 +37,10 @@ jobs:
             --api-base https://yojanasathi-qid8.onrender.com \
             --pages 4 \
             --max-ai-sites 15
+
+      - name: Verify Live Links & Auto-Expire Dead/Closed Schemes
+        env:
+          INGEST_KEY: ${{ secrets.INGEST_KEY }}
+        run: |
+          python data-collection/check_links.py \
+            --api-base https://yojanasathi-qid8.onrender.com

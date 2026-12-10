@@ -17,6 +17,7 @@ Usage:
   python scraper.py --auto-approve        # Publish directly to Live
 """
 
+import os
 import argparse
 import random
 import re
@@ -222,7 +223,7 @@ def scrape_html_page_via_ai(session: requests.Session, ingest_url: str, src: Dic
             return
         combined = f"PAGE TITLE: {src['name']}\nURL: {src['url']}\nTEXT: {body_text[:7000]}\nLINKS:\n" + "\n".join(lines[:60])
         push = session.post(
-            ingest_url,
+            ingest_url, headers={"x-ingest-key": os.environ.get("INGEST_KEY", "")},
             json={
                 "source": src["id"],
                 "sourceUrl": src["url"],
@@ -1755,7 +1756,7 @@ def push_in_chunks(session: requests.Session, ingest_url: str, entries: List[Dic
         batch = entries[idx : idx + chunk_size]
         for attempt in range(1, 4):
             try:
-                res = session.post(ingest_url, json={"source": source_name, "rawEntries": batch, "autoApprove": auto_approve}, timeout=30)
+                res = session.post(ingest_url, headers={"x-ingest-key": os.environ.get("INGEST_KEY", "")}, json={"source": source_name, "rawEntries": batch, "autoApprove": auto_approve}, timeout=30)
                 if res.status_code == 200:
                     d = res.json()
                     total_processed += d.get("processed", 0)

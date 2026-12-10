@@ -693,6 +693,8 @@ app.get('/api/stats', async (req, res) => {
 });
 
 app.post('/api/ingest', async (req, res) => {
+  const key = process.env.INGEST_KEY;
+  if (!key || req.get('x-ingest-key') !== key) return res.status(401).json({ error: 'Unauthorized' });
   const { source, rawEntries, rawUnstructuredText, sourceUrl, defaultCategory, autoApprove = false } = req.body;
   let processed = 0, skipped = 0;
   try {

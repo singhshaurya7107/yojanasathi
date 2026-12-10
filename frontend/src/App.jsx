@@ -1,3 +1,4 @@
+import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import './index.css';
 
@@ -23,42 +24,42 @@ const INDIAN_STATES = [
 ];
 
 const AUDIENCES = [
-  { id: 'student', icon: '🎓', en: 'Student', hi: 'छात्र', hintEn: 'Engg, NEET & School', hintHi: 'इंजीनियरिंग, NEET, स्कूल' },
-  { id: 'farmer', icon: '🌾', en: 'Farmer', hi: 'किसान', hintEn: 'PM-KISAN & Crops', hintHi: 'पीएम-किसान व फसल' },
-  { id: 'teacher', icon: '👩‍🏫', en: 'Teacher', hi: 'शिक्षक', hintEn: 'NPTEL, UGC & DIKSHA', hintHi: 'NPTEL व प्रशिक्षण' },
-  { id: 'medical', icon: '🏥', en: 'Medical / NEET', hi: 'मेडिकल / NEET', hintEn: 'MBBS, ICMR & Health', hintHi: 'MBBS, ICMR, आयुष्मान' },
-  { id: 'senior_citizen', icon: '🧓', en: 'Senior (60+)', hi: 'वरिष्ठ (60+)', hintEn: '70+ Health & Pension', hintHi: 'मुफ्त इलाज व पेंशन' },
-  { id: 'job_seeker', icon: '💼', en: 'Jobs', hi: 'नौकरी', hintEn: 'Internships & Skills', hintHi: 'इंटर्नशिप व कौशल' },
-  { id: 'working_professional', icon: '🚀', en: 'Business', hi: 'व्यापार', hintEn: 'Mudra & Startup', hintHi: 'मुद्रा व स्टार्टअप' },
-  { id: 'other', icon: '🏛️', en: 'Women / PwD', hi: 'महिला / दिव्यांग', hintEn: 'Family & Welfare', hintHi: 'परिवार व कल्याण' }
+  { id: 'student', icon: GraduationCap, en: 'Student', hi: 'छात्र', hintEn: 'Engg, NEET & School', hintHi: 'इंजीनियरिंग, NEET, स्कूल' },
+  { id: 'farmer', icon: Sprout, en: 'Farmer', hi: 'किसान', hintEn: 'PM-KISAN & Crops', hintHi: 'पीएम-किसान व फसल' },
+  { id: 'teacher', icon: BookOpen, en: 'Teacher', hi: 'शिक्षक', hintEn: 'NPTEL, UGC & DIKSHA', hintHi: 'NPTEL व प्रशिक्षण' },
+  { id: 'medical', icon: Stethoscope, en: 'Medical', hi: 'मेडिकल', hintEn: 'MBBS, ICMR & Health', hintHi: 'MBBS, ICMR, आयुष्मान' },
+  { id: 'senior_citizen', icon: HeartHandshake, en: 'Senior (60+)', hi: 'वरिष्ठ (60+)', hintEn: '70+ Health & Pension', hintHi: 'मुफ्त इलाज व पेंशन' },
+  { id: 'job_seeker', icon: Briefcase, en: 'Jobs', hi: 'नौकरी', hintEn: 'Internships & Skills', hintHi: 'इंटर्नशिप व कौशल' },
+  { id: 'working_professional', icon: Store, en: 'Business', hi: 'व्यापार', hintEn: 'Mudra & Startup', hintHi: 'मुद्रा व स्टार्टअप' },
+  { id: 'other', icon: Users, en: 'Women / PwD', hi: 'महिला / दिव्यांग', hintEn: 'Family & Welfare', hintHi: 'परिवार व कल्याण' }
 ];
 
 // Precision Sub-Track Chips so Engineers, NEET students, and Tech Teachers see ONLY their exact world!
 const SUB_TRACKS = {
   student: [
     { id: 'all', en: 'All Students', hi: 'सभी छात्र' },
-    { id: 'engineering', en: '⚙️ Engineering / Tech', hi: '⚙️ इंजीनियरिंग / टेक' },
-    { id: 'medical_neet', en: '🩺 NEET / MBBS', hi: '🩺 NEET / मेडिकल' },
-    { id: 'school', en: '🏫 School (6–12)', hi: '🏫 स्कूल (6–12)' }
+    { id: 'engineering', en: 'Engineering / Tech', hi: 'इंजीनियरिंग / टेक' },
+    { id: 'medical_neet', en: 'NEET / MBBS', hi: 'NEET / मेडिकल' },
+    { id: 'school', en: 'School (6–12)', hi: 'स्कूल (6–12)' }
   ],
   teacher: [
     { id: 'teacher', en: 'All Teachers', hi: 'सभी शिक्षक' },
-    { id: 'tech_teacher', en: '💻 Tech / NPTEL Faculty', hi: '💻 टेक / NPTEL शिक्षक' }
+    { id: 'tech_teacher', en: 'Tech / NPTEL Faculty', hi: 'टेक / NPTEL शिक्षक' }
   ],
   medical: [
-    { id: 'medical_neet', en: '🩺 NEET / MBBS Study', hi: '🩺 NEET / मेडिकल पढ़ाई' },
-    { id: 'medical', en: '🏥 Citizen Healthcare', hi: '🏥 स्वास्थ्य योजनाएं' }
+    { id: 'medical_neet', en: 'NEET / MBBS Study', hi: 'NEET / मेडिकल पढ़ाई' },
+    { id: 'medical', en: 'Citizen Healthcare', hi: 'स्वास्थ्य योजनाएं' }
   ]
 };
 
 const TYPE_FILTERS = [
   { id: 'all', en: 'All', hi: 'सभी' },
-  { id: 'hackathon', en: '🏆 Hackathons', hi: '🏆 हैकथॉन' },
-  { id: 'internship', en: '💻 Internships', hi: '💻 इंटर्नशिप' },
-  { id: 'scholarship', en: '🎓 Scholarships', hi: '🎓 छात्रवृत्ति' },
-  { id: 'course_fdp', en: '📚 Courses / FDP', hi: '📚 कोर्स / FDP' },
-  { id: 'govt_scheme', en: '🏛️ Govt Schemes', hi: '🏛️ सरकारी योजना' },
-  { id: 'loan_grant', en: '💰 Loans / Subsidy', hi: '💰 लोन / सब्सिडी' }
+  { id: 'hackathon', en: 'Hackathons', hi: 'हैकथॉन' },
+  { id: 'internship', en: 'Internships', hi: 'इंटर्नशिप' },
+  { id: 'scholarship', en: 'Scholarships', hi: 'छात्रवृत्ति' },
+  { id: 'course_fdp', en: 'Courses / FDP', hi: 'कोर्स / FDP' },
+  { id: 'govt_scheme', en: 'Govt Schemes', hi: 'सरकारी योजना' },
+  { id: 'loan_grant', en: 'Loans / Subsidy', hi: 'लोन / सब्सिडी' }
 ];
 
 const SPECIAL_CHIPS = [
@@ -206,6 +207,7 @@ export default function App() {
   useEffect(() => { localStorage.setItem('ys_checked_docs', JSON.stringify(checkedDocs)); }, [checkedDocs]);
 
   useEffect(() => {
+    fetch(`${API_BASE}/api/health`).catch(() => {}); // wake Render early
     fetch(`${API_BASE}/api/news-ticker`).then(r => r.json()).then(d => Array.isArray(d?.items) && setNewsItems(d.items)).catch(() => {});
     fetch(`${API_BASE}/api/stats`).then(r => r.json()).then(d => d && typeof d.totalSchemes === 'number' && setStats(d)).catch(() => {});
     return () => stopSpeech();
@@ -283,34 +285,44 @@ export default function App() {
     stopSpeech();
 
     try {
-      const res = await fetch(`${API_BASE}/api/match`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          category: cat,
-          subTrack: st,
-          age: age ? Number(age) : null,
-          state: stateName === 'All India' ? '' : stateName,
-          crossTags,
-          freeText: q,
-          opportunityType: oType,
-          page: pageNum,
-          limit: 18
-        })
+      const body = JSON.stringify({
+        category: cat,
+        subTrack: st,
+        age: age ? Number(age) : null,
+        state: stateName === 'All India' ? '' : stateName,
+        crossTags,
+        freeText: q,
+        opportunityType: oType,
+        page: pageNum,
+        limit: 18
       });
-      if (!res.ok) throw new Error('Match failed');
-      const data = await res.json();
-      const incoming = Array.isArray(data.exactMatches) ? data.exactMatches : (data.matches || []);
-      setExactMatches(prev => (append ? [...prev, ...incoming] : incoming));
-      setTotalExact(data.totalExact ?? incoming.length);
-      setHasMore(Boolean(data.hasMore));
-      setPage(pageNum);
-      if (!append) {
-        setAlsoEligible(Array.isArray(data.alsoEligible) ? data.alsoEligible : []);
-        setDetectedIntent(data.detectedIntent || null);
-        setDetectedDomain(data.detectedDomain || null);
+      const cacheKey = `ys_match:${body}`;
+      const apply = data => {
+        const incoming = Array.isArray(data.exactMatches) ? data.exactMatches : (data.matches || []);
+        setExactMatches(prev => (append ? [...prev, ...incoming] : incoming));
+        setTotalExact(data.totalExact ?? incoming.length);
+        setHasMore(Boolean(data.hasMore));
+        setPage(pageNum);
+        if (!append) {
+          setAlsoEligible(Array.isArray(data.alsoEligible) ? data.alsoEligible : []);
+          setDetectedIntent(data.detectedIntent || null);
+          setDetectedDomain(data.detectedDomain || null);
+        }
+        setView('results');
+      };
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch { /* no cache */ }
+      if (cached && !append) apply(cached); // show last results while the server wakes
+      try {
+        const res = await fetch(`${API_BASE}/api/match`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+        if (!res.ok) throw new Error('Match failed');
+        const data = await res.json();
+        apply(data);
+        try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch { /* storage full */ }
+      } catch (err) {
+        if (!cached) throw err;
+        if (append) apply(cached);
       }
-      setView('results');
     } catch {
       setErrorMsg(language === 'hi' ? 'सर्वर अभी शुरू हो रहा है—5 सेकंड बाद फिर दबाएं।' : 'Server is waking up—tap Search again in a few seconds.');
     } finally {
@@ -514,7 +526,7 @@ export default function App() {
                     runMatch({ categoryOverride: item.id, subTrackOverride: defaultSub, typeOverride: 'all', pageNum: 1 });
                   }}
                 >
-                  <span className="ys-tile-icon">{item.icon}</span>
+                  <span className="ys-tile-icon"><item.icon size={22} aria-hidden="true" /></span>
                   <span style={{ minWidth: 0 }}>
                     <span className="ys-tile-name">{language === 'hi' ? item.hi : item.en}</span>
                     <span className="ys-tile-hint">{language === 'hi' ? item.hintHi : item.hintEn}</span>

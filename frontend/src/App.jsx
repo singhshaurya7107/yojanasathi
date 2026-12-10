@@ -1,5 +1,5 @@
 import { schemePath } from './slug.js';
-import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users } from 'lucide-react';
+import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users, Calendar, Bookmark, FileCheck2, Volume2, Square, ShieldCheck, Globe, ArrowUpRight } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import './index.css';
 
@@ -374,22 +374,38 @@ export default function App() {
     } catch { /* ignore */ }
   };
 
+  const formatVerifiedShort = iso => {
+    if (!iso) return null;
+    const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+    if (Number.isNaN(d) || d < 0) return null;
+    if (d === 0) return language === 'hi' ? 'आज जांचा गया' : 'Verified today';
+    if (d === 1) return language === 'hi' ? 'कल जांचा गया' : 'Verified 1d ago';
+    return language === 'hi' ? `${d} दिन पहले जांचा` : `Verified ${d}d ago`;
+  };
+
   const renderSchemeCard = scheme => {
     const deadline = scheme.eligibility?.deadline || 'Open';
     const firstPerk = scheme.eligibility?.perks?.[0];
     const isSaved = savedSchemes.some(s => s.id === scheme.id);
     const docs = scheme.eligibility?.requiredDocuments || [];
     const readyCount = docs.filter(d => checkedDocs[`${scheme.id}::${d}`]).length;
+    const verifiedText = formatVerifiedShort(scheme.eligibility?.lastVerifiedAt);
+    const host = (() => { try { return scheme.link ? new URL(scheme.link).hostname.replace(/^www\./, '') : ''; } catch { return ''; } })();
 
     return (
       <article key={scheme.id} className="ys-scheme-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, alignItems: 'center' }}>
-          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-            <span className="ys-badge ys-badge-green">{(scheme.opportunityType || scheme.category).replace('_', ' ')}</span>
-            <span className="ys-badge ys-badge-amber">📅 {deadline}</span>
+        <div className="ys-card-top">
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="ys-badge ys-badge-green">{(scheme.opportunityType || scheme.category).replace(/_/g, ' ')}</span>
+            <span className="ys-badge ys-badge-amber"><Calendar size={12} /> {deadline}</span>
           </div>
-          <button type="button" className="ys-btn" style={{ minHeight: 28, padding: '2px 8px', fontSize: 12 }} onClick={() => toggleSaveScheme(scheme)}>
-            {isSaved ? '★' : '☆'}
+          <button
+            type="button"
+            className={`ys-save-btn ${isSaved ? 'is-saved' : ''}`}
+            aria-label={isSaved ? 'Remove bookmark' : 'Save scheme'}
+            onClick={() => toggleSaveScheme(scheme)}
+          >
+            <Bookmark size={16} fill={isSaved ? 'currentColor' : 'none'} />
           </button>
         </div>
 
@@ -397,15 +413,32 @@ export default function App() {
         <p className="ys-scheme-desc">{scheme.description}</p>
         {firstPerk && <div className="ys-benefit-pill">✓ {firstPerk}</div>}
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: 'var(--text-muted)' }}>
-          <span>{scheme.matchReasons?.[0] ? `✓ ${scheme.matchReasons[0]}` : 'Verified'}</span>
-          {docs.length > 0 && <span>📋 {readyCount}/{docs.length}</span>}
+        <div className="ys-card-meta">
+          <span className="ys-meta-trust">
+            {verifiedText ? (
+              <><ShieldCheck size={14} className="ys-trust-ok" /> {verifiedText}</>
+            ) : scheme.matchReasons?.[0] ? (
+              <>✓ {scheme.matchReasons[0]}</>
+            ) : host ? (
+              <><Globe size={13} /> {host}</>
+            ) : null}
+          </span>
+          {docs.length > 0 && (
+            <span className="ys-meta-docs"><FileCheck2 size={14} /> {readyCount}/{docs.length}</span>
+          )}
         </div>
 
-        <div style={{ display: 'flex', gap: 6 }}>
-          <button className="ys-btn ys-btn-primary" style={{ flex: 1 }} onClick={() => window.location.assign(schemePath(scheme))}>{t.docsApply}</button>
-          <button className="ys-btn ys-btn-icon" onClick={() => (isSpeaking ? stopSpeech() : speakText(scheme.eligibility?.interactiveSummary || `${scheme.title}. ${scheme.description}`))}>
-            {isSpeaking ? '⏹' : '🔊'}
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button className="ys-btn ys-btn-primary" style={{ flex: 1, gap: 6 }} onClick={() => window.location.assign(schemePath(scheme))}>
+            <span>{t.docsApply}</span>
+            <ArrowUpRight size={16} />
+          </button>
+          <button
+            className="ys-btn ys-btn-icon"
+            aria-label={isSpeaking ? 'Stop audio' : 'Listen aloud'}
+            onClick={() => (isSpeaking ? stopSpeech() : speakText(scheme.eligibility?.interactiveSummary || `${scheme.title}. ${scheme.description}`))}
+          >
+            {isSpeaking ? <Square size={16} /> : <Volume2 size={18} />}
           </button>
         </div>
       </article>

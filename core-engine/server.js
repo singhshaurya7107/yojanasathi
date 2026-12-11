@@ -561,14 +561,38 @@ app.get('/api/ai/status', (req, res) => {
 
 app.get('/api/news-ticker', async (req, res) => {
   try {
-    const active = (await getApprovedSchemesCached()).slice(0, 60);
-    const dated = active.filter(s => s.eligibility?.deadline && !/rolling|open|n\/a/i.test(s.eligibility.deadline)).slice(0, 8).map(s => ({
-      id: s.id, title: s.title, category: s.category, badge: 'DEADLINE', deadline: s.eligibility.deadline, description: s.description, link: s.link, text: `Last Date: "${s.title}" — ${s.eligibility.deadline}`
+    const active = await getApprovedSchemesCached();
+    const isDated = s => s.eligibility?.deadline && !/rolling|open|n\/a|ongoing|varies/i.test(String(s.eligibility.deadline));
+    const pickBalanced = (pool, maxTotal, maxPerCat) => {
+      const counts = {};
+      const out = [];
+      for (const s of pool) {
+        if (out.length >= maxTotal) break;
+        const cat = s.category || 'other';
+        if ((counts[cat] || 0) >= maxPerCat) continue;
+        counts[cat] = (counts[cat] || 0) + 1;
+        out.push(s);
+      }
+      return out;
+    };
+
+    const datedPool = active.filter(isDated);
+    const dated = pickBalanced(datedPool, 16, 4).map(s => ({
+      id: s.id, title: s.title, category: s.category, opportunityType: s._oppType || s.category,
+      badge: 'DEADLINE', deadline: s.eligibility.deadline, description: s.description, link: s.link,
+      text: `Last Date: ${s.title} (${s.eligibility.deadline})`
     }));
-    const open = active.filter(s => !dated.some(d => d.id === s.id)).slice(0, 4).map(s => ({
-      id: s.id, title: s.title, category: s.category, badge: 'OPEN', deadline: s.eligibility?.deadline || 'Open', description: s.description, link: s.link, text: `Open: "${s.title}"`
+
+    const datedIds = new Set(dated.map(d => d.id));
+    const openPool = active.filter(s => !datedIds.has(s.id) && s._oppType !== 'internship');
+    const open = pickBalanced(openPool, 12, 3).map(s => ({
+      id: s.id, title: s.title, category: s.category, opportunityType: s._oppType || s.category,
+      badge: 'OPEN', deadline: s.eligibility?.deadline || 'Open', description: s.description, link: s.link,
+      text: `Open: ${s.title}`
     }));
-    res.json({ items: [...dated, ...open] });
+
+    const items = [...dated, ...open];
+    res.json({ items, totalAlerts: items.length });
   } catch { res.status(500).json({ error: 'Failed to load alerts' }); }
 });
 
@@ -600,7 +624,27 @@ app.post('/api/match', async (req, res) => {
       return { ...clean, opportunityType: _oppType, domainTags: _domainTags, matchReasons: ev.matchReasons, matchScore: ev.score, _ev: ev };
     });
 
-    const eligible = scored.filter(s => s._ev.eligible);
+    const isForbiddenForPersona = (s, dom) => {
+      const txt = `${s.title || ''} ${s.description || ''}`;
+      if (dom === 'senior_citizen') {
+        if (['internship', 'hackathon', 'scholarship', 'course_fdp'].includes(s.opportunityType)) return true;
+        if (/\b(internship|intern\b|hackathon|mbbs|neet|b\.tech|undergraduate|student|college|campus ambassador|icmr sts|fellowship|trainee)\b/i.test(txt)) return true;
+      }
+      if (dom === 'farmer') {
+        if (['internship', 'hackathon', 'course_fdp'].includes(s.opportunityType)) return true;
+        if (/\b(internship|intern\b|hackathon|coding|software|campus ambassador|neet|mbbs)\b/i.test(txt)) return true;
+      }
+      if (dom === 'teacher' || dom === 'tech_teacher') {
+        if (s.opportunityType === 'internship' || s.category === 'farmer') return true;
+      }
+      if (dom === 'medical_neet') {
+        if (s.category === 'farmer') return true;
+        if (s.opportunityType === 'internship' && !/\b(medical|health|clinical|hospital|pharma|bio|icmr|aiims|doctor|mbbs|care)\b/i.test(txt)) return true;
+      }
+      return false;
+    };
+
+    const eligible = scored.filter(s => s._ev.eligible && !isForbiddenForPersona(s, activeDomain));
 
     // BUCKET 1: STRICT EXACT MATCHES
     const exactMatches = eligible.filter(s => {
@@ -615,13 +659,12 @@ app.post('/api/match', async (req, res) => {
     // BUCKET 2: SMART SUGGESTIONS ("Related to Your Search & Also Eligible For You")
     const alsoEligible = eligible.filter(s => {
       if (exactIds.has(s.id)) return false;
-      // Keep suggestions strictly relevant to the user's persona/domain or universal health/welfare
-      if (activeDomain === 'farmer') return s.domainTags.includes('farmer') || s.domainTags.includes('medical') || s.category === 'other';
+      if (activeDomain === 'senior_citizen') return s.domainTags.includes('senior_citizen') || (s.domainTags.includes('medical') && s.opportunityType === 'govt_scheme');
+      if (activeDomain === 'farmer') return s.domainTags.includes('farmer') || (s.domainTags.includes('medical') && s.opportunityType === 'govt_scheme') || s.category === 'other';
       if (activeDomain === 'medical_neet') return s.domainTags.includes('medical') || s.opportunityType === 'scholarship' || s.opportunityType === 'loan_grant';
       if (activeDomain === 'engineering') return s.domainTags.includes('engineering') || s.category === 'student' || s.category === 'job_seeker';
       if (activeDomain === 'teacher' || activeDomain === 'tech_teacher') return s.domainTags.includes('teacher') || s.opportunityType === 'course_fdp';
-      if (activeDomain === 'senior_citizen') return s.domainTags.includes('senior_citizen') || s.domainTags.includes('medical');
-      return s._ev.domainExact || s.category === 'other' || s.domainTags.includes('medical');
+      return s._ev.domainExact || s.category === 'other' || (s.domainTags.includes('medical') && s.opportunityType === 'govt_scheme');
     }).sort((a, b) => b.matchScore - a.matchScore).slice(0, 10);
 
     const strip = ({ _ev, ...rest }) => rest;

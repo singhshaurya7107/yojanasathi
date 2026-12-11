@@ -1,5 +1,5 @@
 import { schemePath } from './slug.js';
-import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users, Calendar, Bookmark, FileCheck2, Volume2, Square, ShieldCheck, Globe, ArrowUpRight } from 'lucide-react';
+import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users, Calendar, Bookmark, FileCheck2, Volume2, Square, ShieldCheck, Globe, ArrowUpRight, Mic, SlidersHorizontal, Sparkles, CheckCircle2, Compass } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import './index.css';
 
@@ -490,12 +490,26 @@ export default function App() {
         {/* HOME VIEW */}
         {view === 'home' && (
           <>
-            <section className="ys-hero-grid">
+            <section className="ys-hero-grid ys-hero-flagship">
               <div className="ys-hero-copy">
-                <h1>{t.heroTitle}</h1>
-                <p>{t.heroSub}</p>
+                <div className="ys-live-pill">
+                  <span className="ys-pulse-dot" aria-hidden="true" />
+                  <span>
+                    {language === 'hi'
+                      ? `${stats.totalSchemes || '400+'} सक्रिय योजनाएं • आधिकारिक पोर्टल`
+                      : `${stats.totalSchemes || '400+'} Live Schemes • Official Portals Only`}
+                  </span>
+                </div>
+                <h1 className="ys-hero-title">
+                  {language === 'hi' ? (
+                    <>योजनाएं और अवसर। <span className="ys-text-accent">एक भरोसेमंद जगह।</span></>
+                  ) : (
+                    <>Schemes &amp; Opportunities. <span className="ys-text-accent">One Trusted Place.</span></>
+                  )}
+                </h1>
+                <p className="ys-hero-sub">{t.heroSub}</p>
 
-                <form className="ys-search-bar" onSubmit={e => { e.preventDefault(); runMatch({ categoryOverride: selectedCategory || 'all', pageNum: 1 }); }}>
+                <form className="ys-search-bar ys-search-elevated" onSubmit={e => { e.preventDefault(); runMatch({ categoryOverride: selectedCategory || 'all', pageNum: 1 }); }}>
                   <input
                     id="ys-main-search"
                     name="search"
@@ -505,43 +519,71 @@ export default function App() {
                     value={queryText}
                     onChange={e => setQueryText(e.target.value)}
                   />
-                  <button type="button" className="ys-btn ys-btn-soft ys-btn-icon" onClick={() => startVoiceInput('search')} title="Speak">
-                    {isListening ? '🔴' : '🎤'}
+                  <button type="button" className={`ys-btn ys-btn-soft ys-btn-icon ${isListening ? 'is-recording' : ''}`} onClick={() => startVoiceInput('search')} title="Speak" aria-label="Voice search">
+                    <Mic size={18} />
                   </button>
-                  <button type="submit" className="ys-btn ys-btn-primary" disabled={loading}>
+                  <button type="submit" className="ys-btn ys-btn-primary ys-search-go" disabled={loading}>
                     {loading ? '...' : t.search}
                   </button>
                 </form>
 
-                {/* HORIZONTAL SCROLLABLE TYPE CHIPS (NO WRAPPING!) */}
-                <div className="ys-chip-scroll">
-                  {TYPE_FILTERS.map(tf => (
-                    <button
-                      key={tf.id}
-                      type="button"
-                      className={`ys-chip ${opportunityType === tf.id ? 'active' : ''}`}
-                      onClick={() => {
-                        setOpportunityType(tf.id);
-                        if (tf.id !== 'all') runMatch({ categoryOverride: selectedCategory || 'all', typeOverride: tf.id, pageNum: 1 });
-                      }}
-                    >
-                      {language === 'hi' ? tf.hi : tf.en}
-                    </button>
-                  ))}
+                {/* HORIZONTAL SCROLLABLE TYPE CHIPS WITH CLEAN EDGE FADE */}
+                <div className="ys-chip-scroll-wrap">
+                  <div className="ys-chip-scroll">
+                    {TYPE_FILTERS.map(tf => (
+                      <button
+                        key={tf.id}
+                        type="button"
+                        className={`ys-chip ${opportunityType === tf.id ? 'active' : ''}`}
+                        onClick={() => {
+                          setOpportunityType(tf.id);
+                          if (tf.id !== 'all') runMatch({ categoryOverride: selectedCategory || 'all', typeOverride: tf.id, pageNum: 1 });
+                        }}
+                      >
+                        {language === 'hi' ? tf.hi : tf.en}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                {errorMsg && <p style={{ color: 'var(--danger)', fontSize: 12.5, marginTop: 6, fontWeight: 600 }}>{errorMsg}</p>}
+                {errorMsg && <p style={{ color: 'var(--danger)', fontSize: 13, marginTop: 6, fontWeight: 600 }}>{errorMsg}</p>}
               </div>
 
-              <div className="ys-art-stage">
-                <img src={ASSETS.hero} alt="YojanaSathi Citizens" className="ys-hero-art" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
+              <div className="ys-art-stage ys-art-frame">
+                <img src={ASSETS.hero} alt="YojanaSathi connecting farmers, students, teachers, doctors, and senior citizens" className="ys-hero-art" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
+              </div>
+            </section>
+
+            {/* COMPACT LIVE STATS STRIP */}
+            <section className="ys-stats-bar" aria-label="Platform highlights">
+              <div className="ys-stat-item">
+                <strong>{stats.totalSchemes ? `${stats.totalSchemes}+` : '400+'}</strong>
+                <span>{language === 'hi' ? 'सक्रिय योजनाएं' : 'Live Schemes'}</span>
+              </div>
+              <div className="ys-stat-item">
+                <strong>60+</strong>
+                <span>{language === 'hi' ? 'आधिकारिक पोर्टल' : 'Official Portals'}</span>
+              </div>
+              <div className="ys-stat-item">
+                <strong>EN / हिंदी</strong>
+                <span>{language === 'hi' ? 'आवाज़ से खोजें' : 'Voice + Audio'}</span>
+              </div>
+              <div className="ys-stat-item">
+                <strong>100%</strong>
+                <span>{language === 'hi' ? 'मुफ़्त व सीधा लिंक' : 'Free & Direct'}</span>
               </div>
             </section>
 
             {/* PERSONA GRID + COMPACT FILTER BUTTON */}
             <div className="ys-section-head">
-              <h2>{t.chooseRole}</h2>
-              <button type="button" className="ys-btn" onClick={() => setIsFilterOpen(true)}>
-                ⚙️ {t.filterBtn}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+              <div>
+                <h2>{t.chooseRole}</h2>
+                <p className="ys-section-sub">
+                  {language === 'hi' ? 'अपनी श्रेणी चुनें — केवल आपके काम की योजनाएं दिखेंगी' : 'Pick your category to see only offers built for you'}
+                </p>
+              </div>
+              <button type="button" className="ys-btn ys-filter-btn" onClick={() => setIsFilterOpen(true)}>
+                <SlidersHorizontal size={16} />
+                <span>{t.filterBtn}{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
               </button>
             </div>
 
@@ -550,6 +592,7 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
+                  data-role={item.id}
                   className={`ys-audience-tile ${selectedCategory === item.id ? 'selected' : ''}`}
                   onClick={() => {
                     const defaultSub = item.id === 'medical' ? 'medical_neet' : 'all';
@@ -568,21 +611,78 @@ export default function App() {
               ))}
             </div>
 
-            {/* COMPACT 2-CARD VISUAL STRIP */}
-            <section className="ys-feature-grid">
-              <div className="ys-feature-card">
-                <div className="ys-art-mini">
-                  <img src={ASSETS.voice} alt="Voice" style={{ width: 52, height: 44, objectFit: 'contain' }} onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
+            {/* LIVE & TRENDING NOW SHOWCASE */}
+            {newsItems.length > 0 && (
+              <section className="ys-trending-section">
+                <div className="ys-section-head">
+                  <div>
+                    <h2><Sparkles size={18} style={{ color: 'var(--primary)', verticalAlign: '-3px', marginRight: 6 }} />{language === 'hi' ? 'अभी खुले प्रमुख अवसर' : 'Live & Trending Now'}</h2>
+                    <p className="ys-section-sub">
+                      {language === 'hi' ? 'सीधे आधिकारिक लिंक व कागज़ात की सूची देखने के लिए टैप करें' : 'Tap any card for eligibility, document checklist & official link'}
+                    </p>
+                  </div>
+                  <button type="button" className="ys-btn ys-btn-soft" onClick={() => runMatch({ categoryOverride: 'all', pageNum: 1 })}>
+                    <span>{language === 'hi' ? 'सभी देखें' : 'Browse All'}</span>
+                    <ArrowUpRight size={15} />
+                  </button>
                 </div>
-                <div><h3>{t.feat1Title}</h3><p>{t.feat1Sub}</p></div>
+
+                <div className="ys-trending-grid">
+                  {newsItems.slice(0, 6).map(item => (
+                    <a key={item.id} href={schemePath(item)} className="ys-trending-card">
+                      <div className="ys-trending-top">
+                        <span className={`ys-badge ${item.badge === 'DEADLINE' ? 'ys-badge-amber' : 'ys-badge-green'}`}>
+                          {item.badge === 'DEADLINE' ? item.deadline : (language === 'hi' ? 'खुला है' : 'Open')}
+                        </span>
+                        <ArrowUpRight size={16} className="ys-trending-arrow" />
+                      </div>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* 3-STEP HOW IT WORKS TRUST STRIP */}
+            <section className="ys-how-strip">
+              <div className="ys-how-card">
+                <span className="ys-how-num">01</span>
+                <div>
+                  <h3>{language === 'hi' ? 'श्रेणी चुनें या बोलें' : 'Pick a Role or Speak'}</h3>
+                  <p>{language === 'hi' ? 'हिंदी या अंग्रेजी में बोलकर तुरंत अपने काम की योजना खोजें।' : 'Tap your role or use voice search in Hindi or English.'}</p>
+                </div>
               </div>
-              <div className="ys-feature-card">
-                <div className="ys-art-mini">
-                  <img src={ASSETS.docs} alt="Docs" style={{ width: 52, height: 44, objectFit: 'contain' }} onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
+              <div className="ys-how-card">
+                <span className="ys-how-num">02</span>
+                <div>
+                  <h3>{language === 'hi' ? 'कागज़ात तैयार करें' : 'Check Your Documents'}</h3>
+                  <p>{language === 'hi' ? 'आधार, आय प्रमाण पत्र आदि की चेकलिस्ट पर टिक करें और WhatsApp पर भेजें।' : 'Tick off Aadhaar, income proof, or bonafide and share on WhatsApp.'}</p>
                 </div>
-                <div><h3>{t.feat2Title}</h3><p>{t.feat2Sub}</p></div>
+              </div>
+              <div className="ys-how-card">
+                <span className="ys-how-num">03</span>
+                <div>
+                  <h3>{language === 'hi' ? 'सीधा आधिकारिक आवेदन' : 'Apply Direct & Free'}</h3>
+                  <p>{language === 'hi' ? 'कोई बिचौलिया नहीं — सीधे .gov.in या आधिकारिक पोर्टल पर आवेदन करें।' : 'Zero middlemen — jump straight to verified .gov.in & official portals.'}</p>
+                </div>
               </div>
             </section>
+
+            {/* CLEAN FLAGSHIP FOOTER */}
+            <footer className="ys-footer">
+              <div className="ys-footer-brand">
+                <ShieldCheck size={17} style={{ color: 'var(--primary)' }} />
+                <span><strong>YojanaSathi</strong> — {language === 'hi' ? 'हर भारतीय के लिए सरल व भरोसेमंद योजना पोर्टल' : 'Built for every Indian citizen, from farmers to students.'}</span>
+              </div>
+              <div className="ys-footer-links">
+                <a href="/sitemap.xml">Sitemap</a>
+                <span>•</span>
+                <button type="button" className="ys-link-btn" onClick={() => setIsNewsOpen(true)}>
+                  {language === 'hi' ? `अलर्ट (${newsItems.length})` : `Live Alerts (${newsItems.length})`}
+                </button>
+              </div>
+            </footer>
           </>
         )}
 

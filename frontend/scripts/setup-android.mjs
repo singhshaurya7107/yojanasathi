@@ -5,6 +5,7 @@ const androidDir = path.resolve('android');
 const manifestPath = path.join(androidDir, 'app/src/main/AndroidManifest.xml');
 const buildGradlePath = path.join(androidDir, 'app/build.gradle');
 const colorsPath = path.join(androidDir, 'app/src/main/res/values/colors.xml');
+const launcherBgPath = path.join(androidDir, 'app/src/main/res/values/ic_launcher_background.xml');
 
 // 1. Ensure AndroidManifest.xml has notification, vibrate, and network permissions
 if (fs.existsSync(manifestPath)) {
@@ -42,7 +43,7 @@ if (fs.existsSync(buildGradlePath)) {
   console.log(`✅ Set Android versionName=${versionName}, versionCode=${versionCode}`);
 }
 
-// 3. Brand emerald colors in colors.xml
+// 3. Brand emerald colors cleanly (without duplicating ic_launcher_background.xml)
 fs.mkdirSync(path.dirname(colorsPath), { recursive: true });
 fs.writeFileSync(
   colorsPath,
@@ -51,9 +52,18 @@ fs.writeFileSync(
     <color name="colorPrimary">#047857</color>
     <color name="colorPrimaryDark">#065F46</color>
     <color name="colorAccent">#10B981</color>
+</resources>
+`,
+  'utf8'
+);
+
+fs.writeFileSync(
+  launcherBgPath,
+  `<?xml version="1.0" encoding="utf-8"?>
+<resources>
     <color name="ic_launcher_background">#047857</color>
 </resources>
 `,
   'utf8'
 );
-console.log('✅ Branded Android emerald colors');
+console.log('✅ Branded Android emerald colors & adaptive launcher background');

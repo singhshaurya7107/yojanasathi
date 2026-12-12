@@ -9,10 +9,12 @@ try {
   const list = await res.json();
   await mkdir('dist/data/s', { recursive: true });
   await Promise.all(list.map(s => writeFile(`dist/data/s/${s.id}.json`, JSON.stringify(s))));
+  // Bundled offline catalog for instant zero-blank-screen Android & PWA offline mode
+  await writeFile('dist/data/offline-catalog.json', JSON.stringify(list));
   const urls = ['/', ...list.map(schemePath)].map(p => `<url><loc>${SITE}${p}</loc></url>`).join('');
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
   await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-  console.log(`Snapshot: ${list.length} schemes`);
+  console.log(`Snapshot: ${list.length} schemes (+ offline-catalog.json)`);
 } catch (e) {
   console.warn('Snapshot skipped:', e.message);
 }

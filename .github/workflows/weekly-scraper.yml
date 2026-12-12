@@ -4,7 +4,21 @@ on:
   schedule:
     # Runs every Sunday and Wednesday at 02:30 UTC (08:00 AM IST)
     - cron: '30 2 * * 0,3'
-  workflow_dispatch: # Allows manual 1-click runs from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Scraper mode (all = seed + rotating live scrape, seed = push 349+ catalog only, live = rotating AI scrape only)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - seed
+          - live
+      max_ai_sites:
+        description: 'Max rotating AI sites to scrape in this run'
+        required: false
+        default: '20'
 
 jobs:
   scrape-and-verify:
@@ -28,15 +42,16 @@ jobs:
           curl -fsS --retry 5 --retry-delay 10 --max-time 60 https://yojanasathi-qid8.onrender.com/api/health
           echo ""
 
-      - name: Run YojanaSathi Universal Scraper (AI scrapes stay Pending)
+      - name: Run YojanaSathi Universal Scraper (349+ Verified Catalog + Rotating AI Scrape)
         env:
           INGEST_KEY: ${{ secrets.INGEST_KEY }}
         run: |
           python data-collection/scraper.py \
+            --mode "${{ github.event.inputs.mode || 'all' }}" \
             --auto-approve \
             --api-base https://yojanasathi-qid8.onrender.com \
             --pages 4 \
-            --max-ai-sites 15
+            --max-ai-sites "${{ github.event.inputs.max_ai_sites || '20' }}"
 
       - name: Verify Live Links & Auto-Expire Dead/Closed Schemes
         env:

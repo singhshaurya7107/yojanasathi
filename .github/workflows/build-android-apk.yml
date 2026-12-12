@@ -1,0 +1,144 @@
+name: Build YojanaSathi Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'App version name (e.g. 1.0.0)'
+        required: false
+        default: '1.0.0'
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up Java 21 (for Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Wake Render API for fresh offline catalog snapshot
+        run: |
+          echo "Waking Render backend so offline-catalog.json packs all 350+ live schemes..."
+          curl -fsS --retry 5 --retry-delay 10 --max-time 60 https://yojanasathi-qid8.onrender.com/api/health || true
+          echo ""
+
+      - name: Install frontend dependencies & build web bundle + offline snapshot
+        working-directory: frontend
+        env:
+          VITE_API_URL: https://yojanasathi-qid8.onrender.com
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Capacitor 7 & Native Android Plugins (CI-only, keeps Cloudflare lockfile clean)
+        working-directory: frontend
+        run: |
+          npm install --no-save \
+            @capacitor/core@^7 \
+            @capacitor/cli@^7 \
+            @capacitor/android@^7 \
+            @capacitor/app@^7 \
+            @capacitor/browser@^7 \
+            @capacitor/haptics@^7 \
+            @capacitor/local-notifications@^7 \
+            @capacitor/network@^7 \
+            @capacitor/share@^7 \
+            @capacitor/splash-screen@^7 \
+            @capacitor/status-bar@^7
+
+      - name: Scaffold & brand Android project
+        working-directory: frontend
+        env:
+          APP_VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
+          APP_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          npx cap add android
+          node scripts/setup-android.mjs
+
+      - name: Generate crisp Android launcher & splash icons from logo.png
+        working-directory: frontend
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - << 'EOF'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+
+          logo_path = Path("public/logo.png")
+          res = Path("android/app/src/main/res")
+          if logo_path.exists():
+              src = Image.open(logo_path).convert("RGBA")
+              sizes = {
+                  "mipmap-mdpi": 48,
+                  "mipmap-hdpi": 72,
+                  "mipmap-xhdpi": 96,
+                  "mipmap-xxhdpi": 144,
+                  "mipmap-xxxhdpi": 192,
+              }
+              for folder, sz in sizes.items():
+                  out_dir = res / folder
+                  out_dir.mkdir(parents=True, exist_ok=True)
+                  # Full icon on crisp emerald rounded canvas
+                  canvas = Image.new("RGBA", (sz, sz), (4, 120, 87, 255))
+                  pad = int(sz * 0.14)
+                  inner = ImageOps.contain(src, (sz - 2 * pad, sz - 2 * pad), Image.Resampling.LANCZOS)
+                  canvas.paste(inner, ((sz - inner.width) // 2, (sz - inner.height) // 2), inner)
+                  canvas.save(out_dir / "ic_launcher.png")
+                  canvas.save(out_dir / "ic_launcher_round.png")
+                  # Adaptive foreground icon (transparent padding)
+                  fg = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+                  fg_pad = int(sz * 0.22)
+                  fg_in = ImageOps.contain(src, (sz - 2 * fg_pad, sz - 2 * fg_pad), Image.Resampling.LANCZOS)
+                  fg.paste(fg_in, ((sz - fg_in.width) // 2, (sz - fg_in.height) // 2), fg_in)
+                  fg.save(out_dir / "ic_launcher_foreground.png")
+
+              # Branded emerald splash screen drawable
+              splash_dir = res / "drawable"
+              splash_dir.mkdir(parents=True, exist_ok=True)
+              splash = Image.new("RGBA", (1080, 1920), (4, 120, 87, 255))
+              mark = ImageOps.contain(src, (340, 340), Image.Resampling.LANCZOS)
+              splash.paste(mark, ((1080 - mark.width) // 2, (1920 - mark.height) // 2), mark)
+              splash.convert("RGB").save(splash_dir / "splash.png")
+              print("✅ Generated all Android mipmap icons and emerald splash screen")
+          EOF
+
+      - name: Sync Capacitor web assets & plugins to Android
+        working-directory: frontend
+        run: npx cap sync android
+
+      - name: Build YojanaSathi Android APK (Gradle)
+        working-directory: frontend/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK cleanly
+        run: |
+          VER="${{ github.event.inputs.version_name || '1.0.0' }}"
+          cp frontend/android/app/build/outputs/apk/debug/app-debug.apk "YojanaSathi-v${VER}-Android.apk"
+          ls -lh "YojanaSathi-v${VER}-Android.apk"
+
+      - name: Upload YojanaSathi Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YojanaSathi-Android-APK
+          path: YojanaSathi-v*-Android.apk
+          retention-days: 90

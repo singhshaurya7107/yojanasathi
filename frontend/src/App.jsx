@@ -1090,7 +1090,7 @@ export default function App() {
         language={language}
         docVault={docVault}
         checkedDocs={checkedDocs}
-        onToggleSchemeDoc={toggleDoc}
+        onToggleSchemeDoc={toggleDocCheck}
         isSaved={Boolean(activeSchemeModal && savedSchemes.some(x => x.id === activeSchemeModal.id))}
         onToggleSave={toggleSaveScheme}
         appStatus={activeSchemeModal ? (appStatuses[activeSchemeModal.id] || '') : ''}

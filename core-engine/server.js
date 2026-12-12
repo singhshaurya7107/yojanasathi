@@ -54,6 +54,7 @@ function inferOpportunityType(scheme) {
   if (/\b(scholarship|fellowship|studentship|sts|nmms|inspire|pragati|neet)\b/.test(hay)) return 'scholarship';
   if (/\b(nptel|swayam|course|fdp|faculty development|training|diksha|nishtha|mmttp|aws educate|aws academy|educator)\b/.test(hay)) return 'course_fdp';
   if (/\b(loan|mudra|seed fund|subsidy|credit card|kcc|pmegp|grant|aif|machinery)\b/.test(hay)) return 'loan_grant';
+  if (/\b(student plan|student discount|student offer|student pack|unidays|sheerid|student beans|free for students|education pricing|spotify.*student|youtube.*student|apple.*education)\b/.test(hay)) return 'student_perk';
   if (/\b(job|career|ncs|rozgar|recruitment)\b/.test(hay)) return 'job';
   return 'govt_scheme';
 }
@@ -130,6 +131,7 @@ function invalidateSchemesCache() {
 // DYNAMIC SCRAPE SOURCES REGISTRY (65+ PUBLIC & PRIVATE PORTALS)
 // ==========================================
 const SOURCES_FILE = path.join(__dirname, 'scrape-sources.json');
+const EXTRA_SOURCES_FILE = path.join(__dirname, 'extra-sources.json');
 
 const DEFAULT_SCRAPE_SOURCES = [
   { id: 'pib-rss', name: 'PIB India Press Releases (Govt Schemes RSS)', url: 'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3', parserType: 'rss', category: 'other', sector: 'Public / Govt', enabled: true },
@@ -201,23 +203,55 @@ const DEFAULT_SCRAPE_SOURCES = [
   { id: 'pmegp', name: 'PMEGP — KVIC Business Subsidy Portal', url: 'https://www.kviconline.gov.in/pmegpeportal/', parserType: 'html_ai', category: 'working_professional', sector: 'Startups / MSME', enabled: true }
 ];
 
+function getAllDefaultSources() {
+  const combined = [...DEFAULT_SCRAPE_SOURCES];
+  try {
+    if (fs.existsSync(EXTRA_SOURCES_FILE)) {
+      const extra = JSON.parse(fs.readFileSync(EXTRA_SOURCES_FILE, 'utf8'));
+      if (Array.isArray(extra)) {
+        const seenIds = new Set(combined.map(s => s.id));
+        const seenUrls = new Set(combined.map(s => String(s.url || '').replace(/\/+$/, '').toLowerCase()));
+        for (const item of extra) {
+          const normUrl = String(item.url || '').replace(/\/+$/, '').toLowerCase();
+          if (item.id && normUrl && !seenIds.has(item.id) && !seenUrls.has(normUrl)) {
+            combined.push(item);
+            seenIds.add(item.id);
+            seenUrls.add(normUrl);
+          }
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load extra-sources.json:', e.message);
+  }
+  return combined;
+}
+
 function loadScrapeSources() {
+  const allDefaults = getAllDefaultSources();
   try {
     if (!fs.existsSync(SOURCES_FILE)) {
-      fs.writeFileSync(SOURCES_FILE, JSON.stringify(DEFAULT_SCRAPE_SOURCES, null, 2), 'utf8');
-      return [...DEFAULT_SCRAPE_SOURCES];
+      fs.writeFileSync(SOURCES_FILE, JSON.stringify(allDefaults, null, 2), 'utf8');
+      return [...allDefaults];
     }
     const parsed = JSON.parse(fs.readFileSync(SOURCES_FILE, 'utf8'));
-    if (!Array.isArray(parsed)) return [...DEFAULT_SCRAPE_SOURCES];
+    if (!Array.isArray(parsed)) return [...allDefaults];
     const ids = new Set(parsed.map(s => s.id));
+    const urls = new Set(parsed.map(s => String(s.url || '').replace(/\/+$/, '').toLowerCase()));
     let changed = false;
-    for (const def of DEFAULT_SCRAPE_SOURCES) {
-      if (!ids.has(def.id)) { parsed.push(def); changed = true; }
+    for (const def of allDefaults) {
+      const normUrl = String(def.url || '').replace(/\/+$/, '').toLowerCase();
+      if (!ids.has(def.id) && !urls.has(normUrl)) {
+        parsed.push(def);
+        ids.add(def.id);
+        urls.add(normUrl);
+        changed = true;
+      }
     }
     if (changed) saveScrapeSources(parsed);
     return parsed;
   } catch {
-    return [...DEFAULT_SCRAPE_SOURCES];
+    return [...allDefaults];
   }
 }
 
@@ -424,6 +458,7 @@ function detectIntentAndDomain(freeText, opportunityType, category, subTrack) {
     else if (/\b(scholarship|scholarships|fellowship|fellowships|छात्रवृत्ति)\b/.test(q)) intentType = 'scholarship';
     else if (/\b(nptel|swayam|course|courses|fdp|faculty development|training|certification)\b/.test(q)) intentType = 'course_fdp';
     else if (/\b(loan|loans|mudra|subsidy|seed fund|grant|credit|tractor|solar pump|ऋण|लोन)\b/.test(q)) intentType = 'loan_grant';
+    else if (/\b(student perk|student perks|student discount|student plan|spotify|apple music|unidays|sheerid|jetbrains|figma|notion|canva|free software|छात्र छूट)\b/.test(q)) intentType = 'student_perk';
     else if (/\b(job|jobs|rozgar|employment|नौकरी)\b/.test(q)) intentType = 'job';
   }
 
@@ -627,11 +662,11 @@ app.post('/api/match', async (req, res) => {
     const isForbiddenForPersona = (s, dom) => {
       const txt = `${s.title || ''} ${s.description || ''}`;
       if (dom === 'senior_citizen') {
-        if (['internship', 'hackathon', 'scholarship', 'course_fdp'].includes(s.opportunityType)) return true;
+        if (['internship', 'hackathon', 'scholarship', 'course_fdp', 'student_perk'].includes(s.opportunityType)) return true;
         if (/\b(internship|intern\b|hackathon|mbbs|neet|b\.tech|undergraduate|student|college|campus ambassador|icmr sts|fellowship|trainee)\b/i.test(txt)) return true;
       }
       if (dom === 'farmer') {
-        if (['internship', 'hackathon', 'course_fdp'].includes(s.opportunityType)) return true;
+        if (['internship', 'hackathon', 'course_fdp', 'student_perk'].includes(s.opportunityType)) return true;
         if (/\b(internship|intern\b|hackathon|coding|software|campus ambassador|neet|mbbs)\b/i.test(txt)) return true;
       }
       if (dom === 'teacher' || dom === 'tech_teacher') {

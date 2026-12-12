@@ -6,6 +6,7 @@ const manifestPath = path.join(androidDir, 'app/src/main/AndroidManifest.xml');
 const buildGradlePath = path.join(androidDir, 'app/build.gradle');
 const colorsPath = path.join(androidDir, 'app/src/main/res/values/colors.xml');
 const launcherBgPath = path.join(androidDir, 'app/src/main/res/values/ic_launcher_background.xml');
+const anydpiDir = path.join(androidDir, 'app/src/main/res/mipmap-anydpi-v26');
 
 // 1. Ensure AndroidManifest.xml has notification, vibrate, and network permissions
 if (fs.existsSync(manifestPath)) {
@@ -43,7 +44,15 @@ if (fs.existsSync(buildGradlePath)) {
   console.log(`✅ Set Android versionName=${versionName}, versionCode=${versionCode}`);
 }
 
-// 3. Brand emerald colors cleanly (without duplicating ic_launcher_background.xml)
+// 3. Remove adaptive icon XML wrapper so Android uses our pure transparent Y logo (no colored box!)
+if (fs.existsSync(anydpiDir)) {
+  for (const f of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
+    const target = path.join(anydpiDir, f);
+    if (fs.existsSync(target)) fs.unlinkSync(target);
+  }
+}
+
+// 4. Keep clean brand colors & transparent/white fallback
 fs.mkdirSync(path.dirname(colorsPath), { recursive: true });
 fs.writeFileSync(
   colorsPath,
@@ -61,9 +70,9 @@ fs.writeFileSync(
   launcherBgPath,
   `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#047857</color>
+    <color name="ic_launcher_background">#00000000</color>
 </resources>
 `,
   'utf8'
 );
-console.log('✅ Branded Android emerald colors & adaptive launcher background');
+console.log('✅ Configured background-free transparent Y launcher icon');

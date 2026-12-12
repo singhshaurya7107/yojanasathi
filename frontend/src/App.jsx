@@ -1,5 +1,7 @@
 import { schemePath } from './slug.js';
-import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users, Calendar, Bookmark, FileCheck2, Volume2, Square, ShieldCheck, Globe, ArrowUpRight, Mic, SlidersHorizontal, Sparkles, CheckCircle2, Compass } from 'lucide-react';
+import { GraduationCap, Sprout, BookOpen, Stethoscope, HeartHandshake, Briefcase, Store, Users, Calendar, Bookmark, FileCheck2, Volume2, Square, ShieldCheck, Globe, ArrowUpRight, Mic, SlidersHorizontal, Sparkles, CheckCircle2, Compass, Home, Search, FolderCheck, UserCheck, Bell, WifiOff } from 'lucide-react';
+import { isNativeAndroid, hapticTap, syncStatusBar, hideSplash, openExternalPortal, shareSchemeNative, subscribeNetwork, registerAndroidBackButton, loadOfflineCatalog, matchOfflineSchemes } from './native.js';
+import { DocumentVaultView, CitizenProfileView, InAppSchemeModal, computeDocReadiness } from './NativeAppModals.jsx';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import './index.css';
 
@@ -156,12 +158,28 @@ export default function App() {
   const [isListening, setIsListening] = useState(false);
 
   const [view, setView] = useState('home'); // home | results | saved
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(() => localStorage.getItem('ys_profile_cat') || '');
   const [subTrack, setSubTrack] = useState('all');
   const [opportunityType, setOpportunityType] = useState('all');
-  const [age, setAge] = useState('');
-  const [stateName, setStateName] = useState('All India');
-  const [crossTags, setCrossTags] = useState([]);
+  const [age, setAge] = useState(() => localStorage.getItem('ys_profile_age') || '');
+  const [stateName, setStateName] = useState(() => localStorage.getItem('ys_profile_state') || 'All India');
+  const [crossTags, setCrossTags] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ys_profile_tags') || '[]'); } catch { return []; }
+  });
+  const [docVault, setDocVault] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ys_doc_vault') || '{}'); } catch { return {}; }
+  });
+  const [appStatuses, setAppStatuses] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ys_app_statuses') || '{}'); } catch { return {}; }
+  });
+  const [reminders, setReminders] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ys_reminders') || '{}'); } catch { return {}; }
+  });
+  const [activeSchemeModal, setActiveSchemeModal] = useState(null);
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
+  const [offlineCatalog, setOfflineCatalog] = useState([]);
+  const [exitToast, setExitToast] = useState(false);
+  const lastBackRef = useRef(0);
   const [queryText, setQueryText] = useState('');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
@@ -203,17 +221,69 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('ys_theme', theme);
+    syncStatusBar(theme);
   }, [theme]);
 
   useEffect(() => { localStorage.setItem('ys_saved_schemes', JSON.stringify(savedSchemes)); }, [savedSchemes]);
   useEffect(() => { localStorage.setItem('ys_checked_docs', JSON.stringify(checkedDocs)); }, [checkedDocs]);
+  useEffect(() => { localStorage.setItem('ys_doc_vault', JSON.stringify(docVault)); }, [docVault]);
+  useEffect(() => { localStorage.setItem('ys_app_statuses', JSON.stringify(appStatuses)); }, [appStatuses]);
+  useEffect(() => { localStorage.setItem('ys_reminders', JSON.stringify(reminders)); }, [reminders]);
+  useEffect(() => { localStorage.setItem('ys_profile_cat', selectedCategory || ''); }, [selectedCategory]);
+  useEffect(() => { localStorage.setItem('ys_profile_age', age || ''); }, [age]);
+  useEffect(() => { localStorage.setItem('ys_profile_state', stateName || 'All India'); }, [stateName]);
+  useEffect(() => { localStorage.setItem('ys_profile_tags', JSON.stringify(crossTags)); }, [crossTags]);
 
-  useEffect(() => {
-    fetch(`${API_BASE}/api/health`).catch(() => {}); // wake Render early
+  const refreshLiveData = async () => {
+    fetch(`${API_BASE}/api/health`).catch(() => {});
     fetch(`${API_BASE}/api/news-ticker`).then(r => r.json()).then(d => Array.isArray(d?.items) && setNewsItems(d.items)).catch(() => {});
     fetch(`${API_BASE}/api/stats`).then(r => r.json()).then(d => d && typeof d.totalSchemes === 'number' && setStats(d)).catch(() => {});
-    return () => stopSpeech();
+    try {
+      const r = await fetch(`${API_BASE}/api/schemes`);
+      if (r.ok) {
+        const list = await r.json();
+        if (Array.isArray(list) && list.length > 0) {
+          setOfflineCatalog(list);
+          try { localStorage.setItem('ys_offline_catalog', JSON.stringify(list)); } catch { /* quota */ }
+        }
+      }
+    } catch { /* keep bundled/cached catalog */ }
+  };
+
+  useEffect(() => {
+    hideSplash();
+    // Instant offline catalog hydration (zero-blank-screen on Android & poor networks)
+    try {
+      const cachedCat = JSON.parse(localStorage.getItem('ys_offline_catalog') || '[]');
+      if (Array.isArray(cachedCat) && cachedCat.length > 0) setOfflineCatalog(cachedCat);
+    } catch { /* ignore */ }
+    loadOfflineCatalog().then(list => {
+      if (Array.isArray(list) && list.length > 0) {
+        setOfflineCatalog(prev => (prev.length >= list.length ? prev : list));
+        setStats(prev => (prev.totalSchemes > 0 ? prev : { ...prev, totalSchemes: list.length }));
+      }
+    });
+    const unsubNet = subscribeNetwork(online => setIsOnline(online));
+    refreshLiveData();
+    return () => { unsubNet(); stopSpeech(); };
   }, []);
+
+  useEffect(() => {
+    return registerAndroidBackButton(() => {
+      if (activeSchemeModal) { setActiveSchemeModal(null); return true; }
+      if (selectedScheme) { setSelectedScheme(null); return true; }
+      if (isChatOpen) { setIsChatOpen(false); return true; }
+      if (isFilterOpen) { setIsFilterOpen(false); return true; }
+      if (isNewsOpen) { setIsNewsOpen(false); return true; }
+      if (view !== 'home') { setView('home'); return true; }
+      const now = Date.now();
+      if (now - lastBackRef.current < 2000) return false;
+      lastBackRef.current = now;
+      setExitToast(true);
+      setTimeout(() => setExitToast(false), 2000);
+      return true;
+    });
+  }, [activeSchemeModal, selectedScheme, isChatOpen, isFilterOpen, isNewsOpen, view]);
 
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [chatMessages, isChatOpen]);
 
@@ -322,8 +392,14 @@ export default function App() {
         apply(data);
         try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch { /* storage full */ }
       } catch (err) {
-        if (!cached) throw err;
-        if (append) apply(cached);
+        if (offlineCatalog.length > 0 && !append) {
+          const localHits = matchOfflineSchemes(offlineCatalog, { category: cat, freeText: q, opportunityType: oType, state: stateName, crossTags });
+          apply({ exactMatches: localHits, totalExact: localHits.length, hasMore: false, alsoEligible: [] });
+        } else if (cached) {
+          if (append) apply(cached);
+        } else {
+          throw err;
+        }
       }
     } catch {
       setErrorMsg(language === 'hi' ? 'सर्वर अभी शुरू हो रहा है—5 सेकंड बाद फिर दबाएं।' : 'Server is waking up—tap Search again in a few seconds.');
@@ -364,8 +440,15 @@ export default function App() {
   };
 
   const shareOnWhatsApp = scheme => {
-    const msg = `${scheme.title}\n${window.location.origin}${schemePath(scheme)}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    shareSchemeNative({ title: scheme.title, text: scheme.description?.slice(0, 110), path: schemePath(scheme) });
+  };
+
+  const toggleVaultDoc = docId => setDocVault(prev => ({ ...prev, [docId]: !prev[docId] }));
+  const setSchemeAppStatus = (scheme, st) => {
+    setAppStatuses(prev => ({ ...prev, [scheme.id]: st }));
+    if (!savedSchemes.some(x => x.id === scheme.id)) {
+      setSavedSchemes(prev => [scheme, ...prev]);
+    }
   };
 
   const sendFeedback = async (schemeId, rating, stage = 'post_summary') => {
@@ -389,7 +472,10 @@ export default function App() {
     const firstPerk = scheme.eligibility?.perks?.[0];
     const isSaved = savedSchemes.some(s => s.id === scheme.id);
     const docs = scheme.eligibility?.requiredDocuments || [];
-    const readyCount = docs.filter(d => checkedDocs[`${scheme.id}::${d}`]).length;
+    const readiness = computeDocReadiness(scheme, docVault, checkedDocs);
+    const readyCount = readiness.ready;
+    const schemeStatus = appStatuses[scheme.id];
+    const hasReminder = Boolean(reminders[scheme.id]);
     const verifiedText = formatVerifiedShort(scheme.eligibility?.lastVerifiedAt);
     const host = (() => { try { return scheme.link ? new URL(scheme.link).hostname.replace(/^www\./, '') : ''; } catch { return ''; } })();
 
@@ -424,13 +510,19 @@ export default function App() {
               <><Globe size={13} /> {host}</>
             ) : null}
           </span>
-          {docs.length > 0 && (
-            <span className="ys-meta-docs"><FileCheck2 size={14} /> {readyCount}/{docs.length}</span>
-          )}
+          <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            {hasReminder && <span className="ys-meta-docs" title="Reminder set"><Bell size={13} /></span>}
+            {schemeStatus === 'applied' && <span className="ys-badge ys-badge-green" style={{ padding: '2px 7px', fontSize: 10.5 }}>Applied ✓</span>}
+            {docs.length > 0 && (
+              <span className={`ys-meta-docs ${readyCount === docs.length ? 'is-all-ready' : ''}`}>
+                <FileCheck2 size={14} /> {readyCount}/{docs.length}
+              </span>
+            )}
+          </div>
         </div>
 
         <div style={{ display: 'flex', gap: 8 }}>
-          <button className="ys-btn ys-btn-primary" style={{ flex: 1, gap: 6 }} onClick={() => window.location.assign(schemePath(scheme))}>
+          <button className="ys-btn ys-btn-primary" style={{ flex: 1, gap: 6 }} onClick={() => { hapticTap('LIGHT'); if (isNativeAndroid()) setActiveSchemeModal(scheme); else setActiveSchemeModal(scheme); }}>
             <span>{t.docsApply}</span>
             <ArrowUpRight size={16} />
           </button>
@@ -488,6 +580,16 @@ export default function App() {
       </header>
 
       <main className="ys-main">
+        {!isOnline && (
+          <div className="ys-offline-banner" role="status">
+            <WifiOff size={15} />
+            <span>
+              {language === 'hi'
+                ? `ऑफलाइन मोड — ${offlineCatalog.length} योजनाएं बिना इंटरनेट के उपलब्ध हैं`
+                : `Offline Mode — Browsing ${offlineCatalog.length} saved schemes without internet`}
+            </span>
+          </div>
+        )}
         {/* HOME VIEW */}
         {view === 'home' && (
           <>
@@ -794,6 +896,30 @@ export default function App() {
             )}
           </section>
         )}
+
+        {view === 'vault' && (
+          <DocumentVaultView
+            language={language}
+            docVault={docVault}
+            onToggleVaultDoc={toggleVaultDoc}
+          />
+        )}
+
+        {view === 'profile' && (
+          <CitizenProfileView
+            language={language} setLanguage={setLanguage}
+            theme={theme} setTheme={setTheme}
+            voiceOn={voiceOn} setVoiceOn={setVoiceOn}
+            selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory}
+            age={age} setAge={setAge}
+            stateName={stateName} setStateName={setStateName}
+            crossTags={crossTags} setCrossTags={setCrossTags}
+            audiences={AUDIENCES} indianStates={INDIAN_STATES} specialChips={SPECIAL_CHIPS}
+            isOnline={isOnline} offlineCount={offlineCatalog.length}
+            onApplyProfile={() => runMatch({ categoryOverride: selectedCategory || 'all', pageNum: 1 })}
+            onRefreshCatalog={refreshLiveData}
+          />
+        )}
       </main>
 
       {/* FILTER BOTTOM SHEET (AGE / STATE / TAGS) */}
@@ -958,23 +1084,53 @@ export default function App() {
         </aside>
       )}
 
-      {/* NATIVE-APP MOBILE BOTTOM NAVIGATION BAR */}
-      <nav className="ys-bottom-nav" aria-label="Mobile navigation">
-        <button className={`ys-bnav-item ${view === 'home' && !isChatOpen ? 'active' : ''}`} onClick={() => { setIsChatOpen(false); setView('home'); }}>
-          <span className="ys-bnav-icon">🏠</span>
+      {/* IN-APP SCHEME DETAIL SHEET (INSTANT, OFFLINE-CAPABLE, REMINDERS & TRACKER) */}
+      <InAppSchemeModal
+        scheme={activeSchemeModal}
+        language={language}
+        docVault={docVault}
+        checkedDocs={checkedDocs}
+        onToggleSchemeDoc={toggleDoc}
+        isSaved={Boolean(activeSchemeModal && savedSchemes.some(x => x.id === activeSchemeModal.id))}
+        onToggleSave={toggleSaveScheme}
+        appStatus={activeSchemeModal ? (appStatuses[activeSchemeModal.id] || '') : ''}
+        onSetAppStatus={setSchemeAppStatus}
+        reminder={activeSchemeModal ? reminders[activeSchemeModal.id] : null}
+        onSetReminder={(id, info) => setReminders(prev => ({ ...prev, [id]: info }))}
+        onClearReminder={id => setReminders(prev => { const n = { ...prev }; delete n[id]; return n; })}
+        isSpeaking={isSpeaking}
+        onSpeak={speakText}
+        onStopSpeak={stopSpeech}
+        onClose={() => setActiveSchemeModal(null)}
+      />
+
+      {exitToast && (
+        <div className="ys-exit-toast">
+          {language === 'hi' ? 'बाहर निकलने के लिए फिर से Back दबाएं' : 'Press Back again to exit YojanaSathi'}
+        </div>
+      )}
+
+      {/* NATIVE-APP 5-TAB BOTTOM NAVIGATION BAR */}
+      <nav className="ys-bottom-nav ys-bottom-nav-5" aria-label="Mobile navigation">
+        <button className={`ys-bnav-item ${view === 'home' && !isChatOpen ? 'active' : ''}`} onClick={() => { hapticTap('LIGHT'); setIsChatOpen(false); setView('home'); }}>
+          <Home size={20} className="ys-bnav-svg" />
           <span>{t.home}</span>
         </button>
-        <button className={`ys-bnav-item ${view === 'results' && !isChatOpen ? 'active' : ''}`} onClick={() => { setIsChatOpen(false); if (exactMatches.length === 0) runMatch({ categoryOverride: 'all', pageNum: 1 }); else setView('results'); }}>
-          <span className="ys-bnav-icon">🔍</span>
+        <button className={`ys-bnav-item ${view === 'results' && !isChatOpen ? 'active' : ''}`} onClick={() => { hapticTap('LIGHT'); setIsChatOpen(false); if (exactMatches.length === 0) runMatch({ categoryOverride: selectedCategory || 'all', pageNum: 1 }); else setView('results'); }}>
+          <Search size={20} className="ys-bnav-svg" />
           <span>{t.explore}</span>
         </button>
-        <button className={`ys-bnav-item ${view === 'saved' && !isChatOpen ? 'active' : ''}`} onClick={() => { setIsChatOpen(false); setView('saved'); }}>
-          <span className="ys-bnav-icon">★</span>
-          <span>{t.saved} ({savedSchemes.length})</span>
+        <button className={`ys-bnav-item ${view === 'vault' && !isChatOpen ? 'active' : ''}`} onClick={() => { hapticTap('LIGHT'); setIsChatOpen(false); setView('vault'); }}>
+          <FolderCheck size={20} className="ys-bnav-svg" />
+          <span>{language === 'hi' ? 'वॉल्ट' : 'Vault'}</span>
         </button>
-        <button className={`ys-bnav-item ${isChatOpen ? 'active' : ''}`} onClick={() => setIsChatOpen(true)}>
-          <span className="ys-bnav-icon">🗣️</span>
-          <span>{t.helper}</span>
+        <button className={`ys-bnav-item ${view === 'saved' && !isChatOpen ? 'active' : ''}`} onClick={() => { hapticTap('LIGHT'); setIsChatOpen(false); setView('saved'); }}>
+          <Bookmark size={20} className="ys-bnav-svg" />
+          <span>{t.saved}{savedSchemes.length > 0 ? ` (${savedSchemes.length})` : ''}</span>
+        </button>
+        <button className={`ys-bnav-item ${view === 'profile' && !isChatOpen ? 'active' : ''}`} onClick={() => { hapticTap('LIGHT'); setIsChatOpen(false); setView('profile'); }}>
+          <UserCheck size={20} className="ys-bnav-svg" />
+          <span>{language === 'hi' ? 'प्रोफ़ाइल' : 'Profile'}</span>
         </button>
       </nav>
 

@@ -651,8 +651,56 @@ export default function App() {
                 {errorMsg && <p style={{ color: 'var(--danger)', fontSize: 13, marginTop: 6, fontWeight: 600 }}>{errorMsg}</p>}
               </div>
 
-              <div className="ys-art-stage ys-art-frame">
-                <img src={ASSETS.hero} alt="YojanaSathi connecting farmers, students, teachers, doctors, and senior citizens" className="ys-hero-art" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} />
+              <div className="ys-hero-preview" aria-label="Featured opportunities">
+                <div className="ys-hp-head">
+                  <span className="ys-hp-dot" />
+                  <span>{language === 'hi' ? 'सत्यापित आधिकारिक पोर्टल' : 'Verified Official Portals'}</span>
+                  <span className="ys-hp-tag">.gov.in ✓</span>
+                </div>
+                <div className="ys-hp-list">
+                  <button
+                    type="button"
+                    className="ys-hp-item"
+                    onClick={() => { hapticTap('LIGHT'); setSelectedCategory('student'); setOpportunityType('student_perk'); runMatch({ categoryOverride: 'student', typeOverride: 'student_perk', pageNum: 1 }); }}
+                  >
+                    <span className="ys-hp-ico ys-hp-ico-blue"><GraduationCap size={17} /></span>
+                    <div className="ys-hp-txt">
+                      <strong>{language === 'hi' ? 'छात्र छूट व हैकथॉन' : 'Student Perks & Hackathons'}</strong>
+                      <span>Spotify, GitHub Pack, SIH, IIT Internships</span>
+                    </div>
+                    <ArrowUpRight size={15} className="ys-hp-arr" />
+                  </button>
+                  <button
+                    type="button"
+                    className="ys-hp-item"
+                    onClick={() => { hapticTap('LIGHT'); setSelectedCategory('farmer'); runMatch({ categoryOverride: 'farmer', pageNum: 1 }); }}
+                  >
+                    <span className="ys-hp-ico ys-hp-ico-green"><Sprout size={17} /></span>
+                    <div className="ys-hp-txt">
+                      <strong>{language === 'hi' ? 'पीएम-किसान व कृषि सहायता' : 'PM-KISAN & Farmer Schemes'}</strong>
+                      <span>₹6,000/yr · Solar Pump · Crop Insurance</span>
+                    </div>
+                    <ArrowUpRight size={15} className="ys-hp-arr" />
+                  </button>
+                  <button
+                    type="button"
+                    className="ys-hp-item"
+                    onClick={() => { hapticTap('LIGHT'); setSelectedCategory('senior_citizen'); runMatch({ categoryOverride: 'senior_citizen', pageNum: 1 }); }}
+                  >
+                    <span className="ys-hp-ico ys-hp-ico-amber"><HeartHandshake size={17} /></span>
+                    <div className="ys-hp-txt">
+                      <strong>{language === 'hi' ? 'आयुष्मान 70+ व वरिष्ठ पेंशन' : 'Ayushman 70+ & Senior Care'}</strong>
+                      <span>₹5L Free Health Cover · SCSS · Pension</span>
+                    </div>
+                    <ArrowUpRight size={15} className="ys-hp-arr" />
+                  </button>
+                </div>
+                <div className="ys-hp-foot">
+                  <span><ShieldCheck size={13} /> {language === 'hi' ? '100% मुफ्त व सीधा लिंक' : 'Zero Middlemen'}</span>
+                  <button type="button" className="ys-hp-vault-btn" onClick={() => { hapticTap('LIGHT'); setView('vault'); }}>
+                    <FolderCheck size={13} /> {language === 'hi' ? 'डॉक्यूमेंट वॉल्ट' : 'Doc Vault'}
+                  </button>
+                </div>
               </div>
             </section>
 
@@ -663,7 +711,7 @@ export default function App() {
                 <span>{language === 'hi' ? 'सक्रिय योजनाएं' : 'Live Schemes'}</span>
               </div>
               <div className="ys-stat-item">
-                <strong>60+</strong>
+                <strong>{stats.trackedSources ? `${stats.trackedSources}+` : '260+'}</strong>
                 <span>{language === 'hi' ? 'आधिकारिक पोर्टल' : 'Official Portals'}</span>
               </div>
               <div className="ys-stat-item">

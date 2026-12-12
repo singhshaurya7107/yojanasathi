@@ -18,6 +18,10 @@ Usage:
 """
 
 import os
+import csv
+import json
+import datetime
+from pathlib import Path
 import argparse
 import random
 import re
@@ -1767,36 +1771,122 @@ def push_in_chunks(session: requests.Session, ingest_url: str, entries: List[Dic
     print(f"   ✅ [{source_name}] Inserted: {total_processed} | Skipped duplicates: {total_skipped}")
 
 
+def load_external_json_catalog() -> List[Dict[str, Any]]:
+    catalog_path = Path(__file__).resolve().parent / "catalog_287.json"
+    if not catalog_path.exists():
+        return []
+    try:
+        data = json.loads(catalog_path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            print(f"📦 Loaded {len(data)} verified entries from {catalog_path.name}.")
+            return data
+    except Exception as exc:
+        print(f"⚠️ Could not load {catalog_path.name}: {exc}")
+    return []
+
+
+def load_csv_import(csv_path: str) -> List[Dict[str, Any]]:
+    entries: List[Dict[str, Any]] = []
+    cat_map = {
+        "student plans & perks": ("student", "student_perks", "student_perk", ["student"]),
+        "college & tech student": ("student", "undergraduate", "scholarship", ["student"]),
+        "school student (6-12)": ("student", "school", "scholarship", ["student"]),
+        "teacher & faculty": ("teacher", "faculty", "course_fdp", ["teacher"]),
+        "farmer & rural": ("farmer", "farmer", "govt_scheme", ["farmer"]),
+        "senior citizen (60+)": ("senior_citizen", "senior_citizen", "govt_scheme", ["senior_citizen"]),
+        "unemployed & job seeker": ("job_seeker", "job_seeker", "job", ["job_seeker", "student"]),
+        "business & entrepreneur": ("working_professional", "business", "loan_grant", ["working_professional"]),
+        "medical & healthcare": ("medical", "medical", "govt_scheme", ["medical", "other"]),
+        "general citizen & welfare": ("other", "general", "govt_scheme", ["other"]),
+    }
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("Portal / Program Name") or row.get("title") or "").strip()
+            url = (row.get("URL") or row.get("link") or "").strip()
+            what = (row.get("What Users Get") or row.get("description") or "").strip()
+            raw_cat = (row.get("Category") or row.get("category") or "other").strip().lower()
+            if not name or not url:
+                continue
+            cat, sub, opp, roles = cat_map.get(raw_cat, ("other", "general", "govt_scheme", ["other"]))
+            entries.append(
+                {
+                    "title": name,
+                    "description": what or f"Official portal: {name}",
+                    "category": cat,
+                    "subCategory": sub,
+                    "eligibility": {
+                        "opportunityType": opp,
+                        "eligibleRoles": roles,
+                        "state": "all",
+                        "requiredTags": [],
+                        "deadline": "Open All Year / Check Official Portal",
+                        "perks": [what[:120]] if what else [name],
+                        "requiredDocuments": ["Aadhaar Card / Relevant ID"],
+                        "interactiveSummary": f"{name}: {what}" if what else name,
+                    },
+                    "link": url,
+                    "source": "csv_import",
+                }
+            )
+    print(f"📄 Parsed {len(entries)} websites from CSV: {csv_path}")
+    return entries
+
+
+def select_rotating_ai_batch(ai_sources: List[Dict[str, Any]], batch_size: int) -> List[Dict[str, Any]]:
+    if not ai_sources or batch_size <= 0:
+        return []
+    if len(ai_sources) <= batch_size:
+        return ai_sources
+    # Deterministic round-robin rotation by UTC day-of-year so every portal gets scraped over time
+    day_index = datetime.datetime.now(datetime.timezone.utc).timetuple().tm_yday
+    start = (day_index * batch_size) % len(ai_sources)
+    rotated = ai_sources[start:] + ai_sources[:start]
+    chosen = rotated[:batch_size]
+    print(f"🔁 Round-Robin AI Batch: scraping {len(chosen)}/{len(ai_sources)} portals (starting at index {start}).")
+    return chosen
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="YojanaSathi Mark VI Universal Scraper")
+    parser = argparse.ArgumentParser(description="YojanaSathi Mark VII Universal Scraper & 349+ Catalog")
     parser.add_argument("--mode", choices=["all", "seed", "live"], default="all")
     parser.add_argument("--pages", type=int, default=4)
     parser.add_argument("--api-base", type=str, default=DEFAULT_API_BASE)
-    parser.add_argument("--max-ai-sites", type=int, default=15)
+    parser.add_argument("--max-ai-sites", type=int, default=20)
     parser.add_argument("--auto-approve", action="store_true")
+    parser.add_argument("--import-csv", type=str, default="", help="Optional path to a CSV of websites to bulk-import")
     args = parser.parse_args()
 
     ingest_url = f"{args.api_base.rstrip('/')}/api/ingest"
     session = build_session()
 
+    if args.import_csv:
+        csv_entries = load_csv_import(args.import_csv)
+        push_in_chunks(session, ingest_url, csv_entries, "csv_import", auto_approve=args.auto_approve)
+        return
+
     if args.mode in ("all", "seed"):
-        catalog = get_master_ecosystem_catalog()
-        print(f"📚 Pushing {len(catalog)} verified opportunities (Hackathons, Courses/FDPs, IIT/NIT/ISRO/DRDO, Medical, Farmers, Seniors)...")
-        push_in_chunks(session, ingest_url, catalog, "verified_master_catalog", auto_approve=args.auto_approve)
+        base_catalog = get_master_ecosystem_catalog()
+        extra_catalog = load_external_json_catalog()
+        print(f"📚 Pushing {len(base_catalog)} core + {len(extra_catalog)} expanded verified opportunities...")
+        push_in_chunks(session, ingest_url, base_catalog, "verified_master_catalog", auto_approve=args.auto_approve)
+        if extra_catalog:
+            push_in_chunks(session, ingest_url, extra_catalog, "verified_catalog_287", auto_approve=args.auto_approve)
 
     if args.mode in ("all", "live"):
         sources = fetch_admin_sources(session, args.api_base)
-        ai_runs = 0
+        ai_sources = []
         for src in sources:
             p_type = src.get("parserType", "html_ai")
             if p_type == "internshala":
                 push_in_chunks(session, ingest_url, scrape_internshala(session, max_pages=args.pages), src["id"], auto_approve=args.auto_approve)
             elif p_type == "rss":
                 push_in_chunks(session, ingest_url, scrape_rss_feed(session, src), src["id"], auto_approve=args.auto_approve)
-            elif p_type == "html_ai" and ai_runs < args.max_ai_sites:
-                scrape_html_page_via_ai(session, ingest_url, src, auto_approve=args.auto_approve)
-                ai_runs += 1
-                time.sleep(random.uniform(0.8, 1.8))
+            elif p_type == "html_ai":
+                ai_sources.append(src)
+
+        for src in select_rotating_ai_batch(ai_sources, args.max_ai_sites):
+            scrape_html_page_via_ai(session, ingest_url, src, auto_approve=args.auto_approve)
+            time.sleep(random.uniform(0.8, 1.8))
 
 
 if __name__ == "__main__":

@@ -58,6 +58,7 @@ const TYPE_FILTERS = [
   { id: 'hackathon', en: 'Hackathons', hi: 'हैकथॉन' },
   { id: 'internship', en: 'Internships', hi: 'इंटर्नशिप' },
   { id: 'scholarship', en: 'Scholarships', hi: 'छात्रवृत्ति' },
+  { id: 'student_perk', en: 'Student Perks', hi: 'छात्र छूट' },
   { id: 'course_fdp', en: 'Courses / FDP', hi: 'कोर्स / FDP' },
   { id: 'govt_scheme', en: 'Govt Schemes', hi: 'सरकारी योजना' },
   { id: 'loan_grant', en: 'Loans / Subsidy', hi: 'लोन / सब्सिडी' }

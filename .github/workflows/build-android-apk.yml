@@ -32,12 +32,19 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Set up Python 3.12 (for icon generator)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify pre-installed Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
 
       - name: Wake Render API for fresh offline catalog snapshot
         run: |
-          echo "Waking Render backend so offline-catalog.json packs all 350+ live schemes..."
+          echo "Waking Render backend so offline-catalog.json packs all live schemes..."
           curl -fsS --retry 5 --retry-delay 10 --max-time 60 https://yojanasathi-qid8.onrender.com/api/health || true
           echo ""
 
@@ -52,7 +59,7 @@ jobs:
       - name: Install Capacitor 7 & Native Android Plugins (CI-only, keeps Cloudflare lockfile clean)
         working-directory: frontend
         run: |
-          npm install --no-save \
+          npm install --no-save --legacy-peer-deps \
             @capacitor/core@^7 \
             @capacitor/cli@^7 \
             @capacitor/android@^7 \
@@ -77,8 +84,8 @@ jobs:
       - name: Generate crisp Android launcher & splash icons from logo.png
         working-directory: frontend
         run: |
-          python3 -m pip install --quiet pillow
-          python3 - << 'EOF'
+          python -m pip install --quiet pillow
+          python - << 'EOF'
           from pathlib import Path
           from PIL import Image, ImageOps
 
@@ -96,21 +103,18 @@ jobs:
               for folder, sz in sizes.items():
                   out_dir = res / folder
                   out_dir.mkdir(parents=True, exist_ok=True)
-                  # Full icon on crisp emerald rounded canvas
                   canvas = Image.new("RGBA", (sz, sz), (4, 120, 87, 255))
                   pad = int(sz * 0.14)
                   inner = ImageOps.contain(src, (sz - 2 * pad, sz - 2 * pad), Image.Resampling.LANCZOS)
                   canvas.paste(inner, ((sz - inner.width) // 2, (sz - inner.height) // 2), inner)
                   canvas.save(out_dir / "ic_launcher.png")
                   canvas.save(out_dir / "ic_launcher_round.png")
-                  # Adaptive foreground icon (transparent padding)
                   fg = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
                   fg_pad = int(sz * 0.22)
                   fg_in = ImageOps.contain(src, (sz - 2 * fg_pad, sz - 2 * fg_pad), Image.Resampling.LANCZOS)
                   fg.paste(fg_in, ((sz - fg_in.width) // 2, (sz - fg_in.height) // 2), fg_in)
                   fg.save(out_dir / "ic_launcher_foreground.png")
 
-              # Branded emerald splash screen drawable
               splash_dir = res / "drawable"
               splash_dir.mkdir(parents=True, exist_ok=True)
               splash = Image.new("RGBA", (1080, 1920), (4, 120, 87, 255))

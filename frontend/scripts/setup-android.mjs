@@ -5,7 +5,6 @@ const androidDir = path.resolve('android');
 const manifestPath = path.join(androidDir, 'app/src/main/AndroidManifest.xml');
 const buildGradlePath = path.join(androidDir, 'app/build.gradle');
 const colorsPath = path.join(androidDir, 'app/src/main/res/values/colors.xml');
-const stylesPath = path.join(androidDir, 'app/src/main/res/values/styles.xml');
 
 // 1. Ensure AndroidManifest.xml has notification, vibrate, and network permissions
 if (fs.existsSync(manifestPath)) {
@@ -19,9 +18,6 @@ if (fs.existsSync(manifestPath)) {
   for (const p of perms) {
     if (!manifest.includes(p)) {
       manifest = manifest.replace(
-        '<manifest ',
-        `<manifest `
-      ).replace(
         '</manifest>',
         `    <uses-permission android:name="${p}" />\n</manifest>`
       );
@@ -31,10 +27,10 @@ if (fs.existsSync(manifestPath)) {
     manifest = manifest.replace('<application', '<application android:enableOnBackInvokedCallback="true"');
   }
   fs.writeFileSync(manifestPath, manifest, 'utf8');
-  console.log('✅ Updated AndroidManifest.xml permissions & back-invoked callback');
+  console.log('✅ Updated AndroidManifest.xml permissions');
 }
 
-// 2. Apply versionName / versionCode from environment if provided
+// 2. Apply versionName / versionCode from environment
 if (fs.existsSync(buildGradlePath)) {
   let gradle = fs.readFileSync(buildGradlePath, 'utf8');
   const versionName = process.env.APP_VERSION_NAME || '1.0.0';
@@ -60,15 +56,4 @@ fs.writeFileSync(
 `,
   'utf8'
 );
-
-if (fs.existsSync(stylesPath)) {
-  let styles = fs.readFileSync(stylesPath, 'utf8');
-  if (!styles.includes('android:statusBarColor')) {
-    styles = styles.replace(
-      '</style>',
-      '        <item name="android:statusBarColor">#047857</item>\n    </style>'
-    );
-    fs.writeFileSync(stylesPath, styles, 'utf8');
-  }
-}
-console.log('✅ Branded Android colors & status bar');
+console.log('✅ Branded Android emerald colors');

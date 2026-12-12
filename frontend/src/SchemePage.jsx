@@ -4,6 +4,7 @@ import {
   Globe, Moon, Share2, ShieldAlert, ShieldCheck, Square, Sun, Users, Volume2
 } from 'lucide-react';
 import { schemePath, idFromPath } from './slug.js';
+import { PUBLIC_WEB_ORIGIN, openExternalPortal, shareSchemeNative } from './native.js';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const DOCS_KEY = 'ys_checked_docs';
@@ -121,7 +122,7 @@ export default function SchemePage() {
   const host = (() => { try { return link ? new URL(link).hostname.replace(/^www\./, '') : ''; } catch { return ''; } })();
   const verifiedLabel = formatVerifiedDate(e.lastVerifiedAt, lang);
   const who = [
-    e.state && e.state !== 'All India' ? e.state : null,
+    e.state && !['all', 'all india', 'pan india'].includes(String(e.state).trim().toLowerCase()) ? e.state : null,
     e.minAge ? `Age ${e.minAge}+` : null,
     e.maxAge ? `Up to ${e.maxAge} yrs` : null,
     ...(Array.isArray(e.eligibleRoles) ? e.eligibleRoles.map(r => String(r).replace(/_/g, ' ')) : [])
@@ -134,6 +135,7 @@ export default function SchemePage() {
   });
 
   const listen = () => {
+    if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     if (speaking) return setSpeaking(false);
     const u = new SpeechSynthesisUtterance([s.title, s.description, ...docs].join('. '));
@@ -144,7 +146,7 @@ export default function SchemePage() {
     setSpeaking(true);
   };
 
-  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${s.title}\n${window.location.origin}${schemePath(s)}`)}`;
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${s.title}\n${PUBLIC_WEB_ORIGIN}${schemePath(s)}`)}`;
 
   return (
     <div className="ys-detail-shell">

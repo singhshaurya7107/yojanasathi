@@ -1,0 +1,1856 @@
+[
+  {
+    "id": "cat287-mp-state-scholarship-portal-2-0-41",
+    "name": "MP State Scholarship Portal 2.0",
+    "url": "https://scholarshipportal.mp.nic.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-up-scholarship-portal-42",
+    "name": "UP Scholarship Portal",
+    "url": "https://scholarship.up.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mahadbt-scholarship-portal-maharasht-43",
+    "name": "MahaDBT Scholarship Portal (Maharashtra)",
+    "url": "https://mahadbt.maharashtra.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-karnataka-ssp-scholarship-portal-44",
+    "name": "Karnataka SSP Scholarship Portal",
+    "url": "https://ssp.postmatric.karnataka.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-digital-gujarat-scholarship-portal-45",
+    "name": "Digital Gujarat Scholarship Portal",
+    "url": "https://www.digitalgujarat.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-rajasthan-sje-scholarship-portal-46",
+    "name": "Rajasthan SJE Scholarship Portal",
+    "url": "https://sje.rajasthan.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-west-bengal-swami-vivekananda-schola-47",
+    "name": "West Bengal Swami Vivekananda Scholarship (SVMCM)",
+    "url": "https://svmcm.wbhed.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-bihar-post-matric-scholarship-portal-48",
+    "name": "Bihar Post-Matric Scholarship Portal",
+    "url": "https://pmsonline.bih.nic.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-tamil-nadu-umis-scholarship-portal-49",
+    "name": "Tamil Nadu UMIS / Scholarship Portal",
+    "url": "https://umis.tn.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-odisha-state-scholarship-portal-50",
+    "name": "Odisha State Scholarship Portal",
+    "url": "https://scholarship.odisha.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-telangana-epass-scholarships-51",
+    "name": "Telangana ePASS Scholarships",
+    "url": "https://telanganaepass.cgg.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-andhra-pradesh-jnanabhumi-portal-52",
+    "name": "Andhra Pradesh Jnanabhumi Portal",
+    "url": "https://jnanabhumi.ap.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-aicte-saksham-swanath-scholarships-53",
+    "name": "AICTE Saksham & Swanath Scholarships",
+    "url": "https://www.aicte-india.org/schemes/students-development-schemes",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ugc-scholarships-fellowships-portal-54",
+    "name": "UGC Scholarships & Fellowships Portal",
+    "url": "https://www.ugc.gov.in/Scholarships",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-dst-inspire-fellowship-she-55",
+    "name": "DST INSPIRE Fellowship & SHE",
+    "url": "https://online-inspire.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-csir-hrdg-fellowships-net-srf-56",
+    "name": "CSIR HRDG Fellowships (NET/SRF)",
+    "url": "https://csirhrdg.res.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pmrf-prime-minister-s-research-fello-57",
+    "name": "PMRF — Prime Minister's Research Fellows",
+    "url": "https://www.pmrf.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-iasc-insa-nasi-summer-research-fello-58",
+    "name": "IASc-INSA-NASI Summer Research Fellowship",
+    "url": "https://webjapps.ias.ac.in/fellowship2026/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-iit-delhi-summer-research-fellowship-59",
+    "name": "IIT Delhi Summer Research Fellowship (SRFP)",
+    "url": "https://academics.iitd.ac.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-iit-kharagpur-summer-internship-60",
+    "name": "IIT Kharagpur Summer Internship",
+    "url": "https://www.iitkgp.ac.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-iisc-bengaluru-undergraduate-researc-61",
+    "name": "IISc Bengaluru Undergraduate Research / Internships",
+    "url": "https://iisc.ac.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-iiit-hyderabad-summer-research-inter-62",
+    "name": "IIIT Hyderabad Summer Research Internship (SRISHTI)",
+    "url": "https://www.iiit.ac.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-tifr-visiting-students-research-prog-63",
+    "name": "TIFR Visiting Students' Research Programme (VSRP)",
+    "url": "https://www.tifr.res.in/~vsrp/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-barc-oces-dgfs-student-projects-64",
+    "name": "BARC OCES / DGFS & Student Projects",
+    "url": "https://www.barc.gov.in/careers/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nit-surathkal-trichy-warangal-intern-65",
+    "name": "NIT Surathkal / Trichy / Warangal Internships",
+    "url": "https://www.nitt.edu/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-reliance-foundation-scholarships-66",
+    "name": "Reliance Foundation Scholarships",
+    "url": "https://www.scholarships.reliancefoundation.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-tata-trusts-scholarships-67",
+    "name": "Tata Trusts Scholarships",
+    "url": "https://www.tatatrusts.org/our-work/individual-grants-programme/education-grants",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-foundation-for-excellence-ffe-schola-68",
+    "name": "Foundation For Excellence (FFE) Scholarship",
+    "url": "https://ffe.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-hdfc-bank-parivartan-ecss-scholarshi-69",
+    "name": "HDFC Bank Parivartan ECSS Scholarship",
+    "url": "https://www.hdfcbankecss.com/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ongc-scholarship-to-meritorious-stud-70",
+    "name": "ONGC Scholarship to Meritorious Students",
+    "url": "https://ongcscholar.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-lic-golden-jubilee-scholarship-71",
+    "name": "LIC Golden Jubilee Scholarship",
+    "url": "https://licindia.in/golden-jubilee-foundation",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sbif-asha-scholarship-program-72",
+    "name": "SBIF Asha Scholarship Program",
+    "url": "https://www.sbifoundation.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-kotak-kanya-scholarship-73",
+    "name": "Kotak Kanya Scholarship",
+    "url": "https://kotakeducation.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-l-or-al-india-for-young-women-in-sci-74",
+    "name": "L'Oréal India For Young Women in Science",
+    "url": "https://www.forwomeninscience.com/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-infosys-foundation-stem-stars-75",
+    "name": "Infosys Foundation STEM Stars",
+    "url": "https://www.infosys.org/infosys-foundation.html",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-siemens-scholarship-program-india-76",
+    "name": "Siemens Scholarship Program India",
+    "url": "https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ffe-amazon-future-engineer-scholarsh-77",
+    "name": "FFE / Amazon Future Engineer Scholarship India",
+    "url": "https://www.amazonfutureengineer.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-google-generation-scholarship-apac-78",
+    "name": "Google Generation Scholarship (APAC)",
+    "url": "https://buildyourfuture.withgoogle.com/scholarships",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-outreachy-paid-open-source-internshi-79",
+    "name": "Outreachy Paid Open-Source Internships",
+    "url": "https://www.outreachy.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-lfx-mentorship-linux-foundation-80",
+    "name": "LFX Mentorship (Linux Foundation)",
+    "url": "https://mentorship.lfx.linuxfoundation.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-summer-of-bitcoin-81",
+    "name": "Summer of Bitcoin",
+    "url": "https://www.summerofbitcoin.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-devpost-global-hackathons-82",
+    "name": "Devpost Global Hackathons",
+    "url": "https://devpost.com/hackathons",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-kaggle-competitions-grants-83",
+    "name": "Kaggle Competitions & Grants",
+    "url": "https://www.kaggle.com/competitions",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-lablab-ai-ai-hackathons-84",
+    "name": "Lablab.ai AI Hackathons",
+    "url": "https://lablab.ai/event",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-codeforces-codechef-contests-85",
+    "name": "Codeforces / CodeChef Contests",
+    "url": "https://www.codechef.com/contests",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-flipkart-grid-walmart-sparkathon-tcs-86",
+    "name": "Flipkart GRiD / Walmart Sparkathon / TCS CodeVita",
+    "url": "https://codevita.tcsapps.com/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-daad-scholarships-study-research-in--87",
+    "name": "DAAD Scholarships (Study/Research in Germany)",
+    "url": "https://www.daad.in/en/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mitacs-globalink-research-internship-88",
+    "name": "Mitacs Globalink Research Internship (Canada)",
+    "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-chevening-commonwealth-scholarships--89",
+    "name": "Chevening & Commonwealth Scholarships (UK)",
+    "url": "https://www.chevening.org/india/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-fulbright-nehru-fellowships-usief-90",
+    "name": "Fulbright-Nehru Fellowships (USIEF)",
+    "url": "https://www.usief.org.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "College & Tech",
+    "enabled": true
+  },
+  {
+    "id": "cat287-inspire-awards-manak-dst-91",
+    "name": "INSPIRE Awards — MANAK (DST)",
+    "url": "https://www.inspireawards-dst.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-atal-tinkering-labs-atl-niti-aayog-92",
+    "name": "Atal Tinkering Labs (ATL — NITI Aayog)",
+    "url": "https://aim.gov.in/atl.php",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-cbse-merit-scholarship-single-girl-c-93",
+    "name": "CBSE Merit Scholarship (Single Girl Child)",
+    "url": "https://www.cbse.gov.in/cbsenew/scholar.html",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-hbcse-national-science-math-olympiad-94",
+    "name": "HBCSE National Science & Math Olympiads",
+    "url": "https://olympiads.hbcse.tifr.res.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-iarcs-indian-computing-olympiad-inoi-95",
+    "name": "IARCS Indian Computing Olympiad (INOI)",
+    "url": "https://www.iarcs.org.in/inoi/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ncert-epathshala-free-textbooks-audi-96",
+    "name": "NCERT ePathshala (Free Textbooks & Audio)",
+    "url": "https://epathshala.nic.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-swayam-prabha-free-dth-online-classe-97",
+    "name": "SWAYAM Prabha (Free DTH/Online Classes)",
+    "url": "https://www.swayamprabha.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-vidyarthi-vigyan-manthan-vvm-100",
+    "name": "Vidyarthi Vigyan Manthan (VVM)",
+    "url": "https://vvm.org.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sof-olympiads-imo-nso-ieo-101",
+    "name": "SOF Olympiads (IMO, NSO, IEO)",
+    "url": "https://sofworld.org/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-kishore-vaigyanik-jbnsts-scholarship-102",
+    "name": "Kishore Vaigyanik / JBNSTS Scholarship",
+    "url": "https://jbnsts.ac.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-navodaya-vidyalaya-samiti-jnvst-103",
+    "name": "Navodaya Vidyalaya Samiti (JNVST)",
+    "url": "https://navodaya.gov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-shri-schools-national-means-cum-m-104",
+    "name": "PM SHRI Schools & National Means-cum-Merit (NMMS)",
+    "url": "https://dsel.education.gov.in/scheme/nmmss",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-cbse-academic-skill-education-portal-105",
+    "name": "CBSE Academic & Skill Education Portal",
+    "url": "https://cbseacademic.nic.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-national-digital-library-of-india-nd-106",
+    "name": "National Digital Library of India (NDLI)",
+    "url": "https://ndl.iitkgp.ac.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mygov-quiz-innovation-contests-107",
+    "name": "MyGov Quiz & Innovation Contests",
+    "url": "https://quiz.mygov.in/",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-isro-yuvika-young-scientist-programm-110",
+    "name": "ISRO YUVIKA (Young Scientist Programme)",
+    "url": "https://jigyasa.iirs.gov.in/yuvika",
+    "parserType": "html_ai",
+    "category": "student",
+    "sector": "School (6-12)",
+    "enabled": true
+  },
+  {
+    "id": "cat287-anrf-serb-research-grants-govt-of-in-111",
+    "name": "ANRF / SERB Research Grants (Govt of India)",
+    "url": "https://www.serbonline.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-dst-online-proposal-submission-e-pms-112",
+    "name": "DST Online Proposal Submission (e-PMS)",
+    "url": "https://onlinedst.gov.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-dbt-epromis-biotechnology-grants-113",
+    "name": "DBT eProMIS Biotechnology Grants",
+    "url": "https://dbtepromis.nic.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-icssr-research-projects-fellowships-114",
+    "name": "ICSSR Research Projects & Fellowships",
+    "url": "https://icssr.org/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-aicte-faculty-development-research-s-115",
+    "name": "AICTE Faculty Development & Research Schemes (MODROBS/RPS)",
+    "url": "https://www.aicte-india.org/schemes/institutional-development-schemes",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-inflibnet-vidwan-shodhganga-116",
+    "name": "INFLIBNET Vidwan & Shodhganga",
+    "url": "https://vidwan.inflibnet.ac.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-e-pg-pathshala-ugc-free-pg-curriculu-117",
+    "name": "e-PG Pathshala (UGC Free PG Curriculum)",
+    "url": "https://epgp.inflibnet.ac.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nishtha-ncert-teacher-capacity-build-118",
+    "name": "NISHTHA — NCERT Teacher Capacity Building",
+    "url": "https://itpd.ncert.gov.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ciet-ncert-free-ict-training-webinar-119",
+    "name": "CIET-NCERT Free ICT Training & Webinars",
+    "url": "https://ciet.ncert.gov.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nittr-chandigarh-bhopal-chennai-fdps-120",
+    "name": "NITTR Chandigarh / Bhopal / Chennai FDPs",
+    "url": "https://www.nitttrbpl.ac.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-national-award-to-teachers-portal-mo-132",
+    "name": "National Award to Teachers Portal (MoE)",
+    "url": "https://nationalawardstoteachers.education.gov.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-gian-global-initiative-of-academic-n-133",
+    "name": "GIAN — Global Initiative of Academic Networks",
+    "url": "https://gian.iitkgp.ac.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sparc-scheme-for-promotion-of-academ-134",
+    "name": "SPARC (Scheme for Promotion of Academic & Research Collaboration)",
+    "url": "https://sparc.iitkgp.ac.in/",
+    "parserType": "html_ai",
+    "category": "teacher",
+    "sector": "Teacher / Faculty",
+    "enabled": true
+  },
+  {
+    "id": "cat287-kisan-suvidha-govt-unified-farmer-po-136",
+    "name": "Kisan Suvidha (Govt Unified Farmer Portal)",
+    "url": "https://kisansuvidha.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-agmarknet-live-mandi-prices-india-137",
+    "name": "Agmarknet (Live Mandi Prices India)",
+    "url": "https://agmarknet.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mkisan-sms-advisory-portal-138",
+    "name": "mKisan SMS & Advisory Portal",
+    "url": "https://mkisan.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pmksy-per-drop-more-crop-micro-irrig-139",
+    "name": "PMKSY — Per Drop More Crop (Micro-Irrigation Subsidy)",
+    "url": "https://pmksy.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nhb-national-horticulture-board-subs-140",
+    "name": "NHB — National Horticulture Board Subsidies",
+    "url": "https://nhb.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-midh-mission-for-integrated-developm-141",
+    "name": "MIDH — Mission for Integrated Development of Horticulture",
+    "url": "https://midh.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-national-livestock-mission-nlm-dairy-142",
+    "name": "National Livestock Mission (NLM — Dairy/Poultry/Goat Subsidy)",
+    "url": "https://nlm.udyamimitra.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-matsya-sampada-yojana-pmmsy-fishe-143",
+    "name": "PM Matsya Sampada Yojana (PMMSY — Fisheries)",
+    "url": "https://pmmsy.dof.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-rashtriya-gokul-mission-e-gopala-144",
+    "name": "Rashtriya Gokul Mission / e-Gopala",
+    "url": "https://dahd.nic.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nabard-rural-farmer-credit-schemes-145",
+    "name": "NABARD — Rural & Farmer Credit Schemes",
+    "url": "https://www.nabard.org/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sfac-farmer-producer-organization-fp-146",
+    "name": "SFAC — Farmer Producer Organization (FPO) Scheme",
+    "url": "https://sfacindia.com/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-icar-krishi-vigyan-kendra-kvk-portal-147",
+    "name": "ICAR — Krishi Vigyan Kendra (KVK) Portal",
+    "url": "https://kvk.icar.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-seednet-india-portal-148",
+    "name": "SeedNet India Portal",
+    "url": "https://seednet.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-jaivik-kheti-organic-farming-pkvy-po-149",
+    "name": "Jaivik Kheti (Organic Farming & PKVY Portal)",
+    "url": "https://jaivikkheti.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pgs-india-organic-certification-150",
+    "name": "PGS-India Organic Certification",
+    "url": "https://pgsindia-ncof.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-national-bee-board-honey-mission-nbh-151",
+    "name": "National Bee Board (Honey Mission / NBHM)",
+    "url": "https://nbb.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-kisan-maandhan-yojana-farmer-pens-152",
+    "name": "PM-KISAN Maandhan Yojana (Farmer Pension ₹3,000/mo)",
+    "url": "https://maandhan.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mgnrega-100-days-rural-employment-gu-153",
+    "name": "MGNREGA (100 Days Rural Employment Guarantee)",
+    "url": "https://nrega.nic.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-awas-yojana-gramin-pmay-g-154",
+    "name": "PM Awas Yojana — Gramin (PMAY-G)",
+    "url": "https://pmayg.nic.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mp-e-uparjan-madhya-pradesh-crop-pro-155",
+    "name": "MP e-Uparjan (Madhya Pradesh Crop Procurement)",
+    "url": "https://mpeuparjan.nic.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mp-krishi-anudan-portal-farm-equipme-156",
+    "name": "MP Krishi Anudan Portal (Farm Equipment Subsidy)",
+    "url": "https://farmer.mpdage.org/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-up-agriculture-farmer-portal-dbt-157",
+    "name": "UP Agriculture Farmer Portal (DBT)",
+    "url": "https://upagriculture.com/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mahadbt-farmer-schemes-maharashtra-158",
+    "name": "MahaDBT Farmer Schemes (Maharashtra)",
+    "url": "https://mahadbt.maharashtra.gov.in/Farmer/Login/Login",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-rajkisan-sathi-rajasthan-farmer-port-159",
+    "name": "RajKisan Sathi (Rajasthan Farmer Portal)",
+    "url": "https://rajkisan.rajasthan.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-dbt-agriculture-bihar-160",
+    "name": "DBT Agriculture Bihar",
+    "url": "https://dbtagriculture.bihar.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ikhedut-portal-gujarat-farmer-scheme-161",
+    "name": "iKhedut Portal (Gujarat Farmer Schemes)",
+    "url": "https://ikhedut.gujarat.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-imd-mausam-agromet-weather-forecast-163",
+    "name": "IMD Mausam (Agromet Weather Forecast)",
+    "url": "https://mausam.imd.gov.in/",
+    "parserType": "html_ai",
+    "category": "farmer",
+    "sector": "Farmer / Agri",
+    "enabled": true
+  },
+  {
+    "id": "cat287-elderline-14567-national-helpline-fo-164",
+    "name": "Elderline 14567 — National Helpline for Senior Citizens",
+    "url": "https://elderline.dosje.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sage-seniorcare-ageing-growth-engine-165",
+    "name": "SAGE — Seniorcare Ageing Growth Engine (MoSJE)",
+    "url": "https://sage.dosje.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sacred-senior-able-citizens-re-emplo-166",
+    "name": "SACRED — Senior Able Citizens Re-Employment Portal",
+    "url": "https://sacred.dosje.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-jeevan-pramaan-digital-life-certific-167",
+    "name": "Jeevan Pramaan (Digital Life Certificate for Pensioners)",
+    "url": "https://jeevanpramaan.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pensioners-portal-doppw-central-govt-168",
+    "name": "Pensioners' Portal (DoPPW — Central Govt Retirees)",
+    "url": "https://pensionersportal.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-epfo-member-pensioner-portal-eps-95-169",
+    "name": "EPFO Member / Pensioner Portal (EPS-95)",
+    "url": "https://www.epfindia.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nps-atal-pension-yojana-pfrda-protea-170",
+    "name": "NPS / Atal Pension Yojana (PFRDA / Protean)",
+    "url": "https://enps.nsdl.com/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-cghs-central-government-health-schem-171",
+    "name": "CGHS — Central Government Health Scheme",
+    "url": "https://cghs.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sparsh-defence-pensioners-portal-172",
+    "name": "SPARSH — Defence Pensioners Portal",
+    "url": "https://sparsh.defencepension.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-echs-ex-servicemen-contributory-heal-173",
+    "name": "ECHS — Ex-Servicemen Contributory Health Scheme",
+    "url": "https://echs.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-rbi-retail-direct-safe-govt-bonds-fo-174",
+    "name": "RBI Retail Direct (Safe Govt Bonds for Retirees)",
+    "url": "https://rbiretaildirect.org.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-income-tax-india-senior-citizen-tax--175",
+    "name": "Income Tax India — Senior Citizen Tax Benefits",
+    "url": "https://www.incometax.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nalsa-free-legal-aid-for-senior-citi-176",
+    "name": "NALSA — Free Legal Aid for Senior Citizens",
+    "url": "https://nalsa.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-tele-law-free-video-legal-advice-via-177",
+    "name": "Tele-Law (Free Video Legal Advice via CSC)",
+    "url": "https://www.tele-law.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mp-samagra-social-security-pension-p-179",
+    "name": "MP Samagra Social Security Pension Portal",
+    "url": "https://socialsecurity.mp.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-up-integrated-social-pension-portal--180",
+    "name": "UP Integrated Social Pension Portal (SSPY)",
+    "url": "https://sspy-up.gov.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-delhi-e-district-senior-citizen-pens-181",
+    "name": "Delhi e-District Senior Citizen Pension",
+    "url": "https://edistrict.delhigovt.nic.in/",
+    "parserType": "html_ai",
+    "category": "senior_citizen",
+    "sector": "Senior Citizens",
+    "enabled": true
+  },
+  {
+    "id": "cat287-naps-national-apprenticeship-promoti-183",
+    "name": "NAPS — National Apprenticeship Promotion Scheme",
+    "url": "https://www.apprenticeshipindia.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nats-2-0-national-apprenticeship-tra-184",
+    "name": "NATS 2.0 — National Apprenticeship Training Scheme",
+    "url": "https://nats.education.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ssc-staff-selection-commission-185",
+    "name": "SSC — Staff Selection Commission",
+    "url": "https://ssc.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-upsc-union-public-service-commission-186",
+    "name": "UPSC — Union Public Service Commission",
+    "url": "https://upsc.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ibps-banking-recruitment-portal-187",
+    "name": "IBPS — Banking Recruitment Portal",
+    "url": "https://www.ibps.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sbi-careers-188",
+    "name": "SBI Careers",
+    "url": "https://sbi.co.in/web/careers",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-rrb-indian-railways-recruitment-boar-189",
+    "name": "RRB — Indian Railways Recruitment Boards",
+    "url": "https://www.rrbcdg.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-employment-news-govt-of-india-weekly-190",
+    "name": "Employment News (Govt of India Weekly Jobs)",
+    "url": "https://employmentnews.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mpesb-madhya-pradesh-employees-selec-191",
+    "name": "MPESB — Madhya Pradesh Employees Selection Board",
+    "url": "https://esb.mp.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mp-rojgar-portal-madhya-pradesh-empl-192",
+    "name": "MP Rojgar Portal (Madhya Pradesh Employment)",
+    "url": "https://mprojgar.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-up-sewayojan-portal-rojgar-sangam-193",
+    "name": "UP Sewayojan Portal (Rojgar Sangam)",
+    "url": "https://sewayojan.up.nic.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nielit-govt-it-courses-ccc-o-level-195",
+    "name": "NIELIT — Govt IT Courses & CCC/O-Level",
+    "url": "https://student.nielit.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-e-shram-portal-unorganized-workers-w-203",
+    "name": "e-Shram Portal (Unorganized Workers Welfare)",
+    "url": "https://eshram.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-vishwakarma-yojana-18-artisan-tra-204",
+    "name": "PM Vishwakarma Yojana (18 Artisan Trades)",
+    "url": "https://pmvishwakarma.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-svanidhi-street-vendor-micro-cred-205",
+    "name": "PM SVANidhi (Street Vendor Micro-Credit)",
+    "url": "https://pmsvanidhi.mohua.gov.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-wellfound-startup-jobs-internships-206",
+    "name": "Wellfound (Startup Jobs & Internships)",
+    "url": "https://wellfound.com/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-linkedin-jobs-india-207",
+    "name": "LinkedIn Jobs India",
+    "url": "https://www.linkedin.com/jobs/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-naukri-com-208",
+    "name": "Naukri.com",
+    "url": "https://www.naukri.com/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-apna-local-entry-level-jobs-india-209",
+    "name": "Apna (Local & Entry-Level Jobs India)",
+    "url": "https://apna.co/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-workindia-blue-grey-collar-jobs-210",
+    "name": "WorkIndia (Blue & Grey Collar Jobs)",
+    "url": "https://www.workindia.in/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-we-work-remotely-211",
+    "name": "We Work Remotely",
+    "url": "https://weworkremotely.com/",
+    "parserType": "html_ai",
+    "category": "job_seeker",
+    "sector": "Jobs & Skills",
+    "enabled": true
+  },
+  {
+    "id": "cat287-startup-india-portal-dpiit-recogniti-212",
+    "name": "Startup India Portal (DPIIT Recognition & Tax Exemptions)",
+    "url": "https://www.startupindia.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-udyam-registration-official-free-msm-213",
+    "name": "Udyam Registration (Official Free MSME Registration)",
+    "url": "https://udyamregistration.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-gem-government-e-marketplace-214",
+    "name": "GeM — Government e-Marketplace",
+    "url": "https://gem.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-cgtmse-collateral-free-msme-loan-gua-215",
+    "name": "CGTMSE — Collateral-Free MSME Loan Guarantee",
+    "url": "https://www.cgtmse.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-stand-up-india-portal-sc-st-women-en-216",
+    "name": "Stand-Up India Portal (SC/ST & Women Entrepreneurs)",
+    "url": "https://www.standupmitra.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sidbi-udyami-mitra-217",
+    "name": "SIDBI Udyami Mitra",
+    "url": "https://www.udyamimitra.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-msme-samadhaan-delayed-payment-prote-218",
+    "name": "MSME Samadhaan (Delayed Payment Protection)",
+    "url": "https://samadhaan.msme.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-msme-champions-portal-219",
+    "name": "MSME Champions Portal",
+    "url": "https://champions.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-meity-startup-hub-tide-2-0-genesis-g-220",
+    "name": "MeitY Startup Hub (TIDE 2.0 & GENESIS Grants)",
+    "url": "https://msh.meity.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-birac-big-grant-biotech-ignition-gra-221",
+    "name": "BIRAC BIG Grant (Biotech Ignition Grant — ₹50L)",
+    "url": "https://birac.nic.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nidhi-prayas-dst-prototype-grant-10l-222",
+    "name": "NIDHI-PRAYAS (DST Prototype Grant — ₹10L)",
+    "url": "https://www.nidhi-prayas.org/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-idex-defence-innovation-grants-up-to-223",
+    "name": "iDEX — Defence Innovation Grants (Up to ₹1.5 Cr)",
+    "url": "https://idex.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-aim-atal-incubation-centres-niti-aay-224",
+    "name": "AIM — Atal Incubation Centres (NITI Aayog)",
+    "url": "https://aim.gov.in/aic.php",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mp-startup-portal-madhya-pradesh-sta-225",
+    "name": "MP Startup Portal (Madhya Pradesh Startup Policy)",
+    "url": "https://startup.mp.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-t-hub-hyderabad-226",
+    "name": "T-Hub Hyderabad",
+    "url": "https://t-hub.co/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-kerala-startup-mission-ksum-227",
+    "name": "Kerala Startup Mission (KSUM)",
+    "url": "https://startupmission.kerala.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-startuptn-tamil-nadu-startup-mission-228",
+    "name": "StartupTN (Tamil Nadu Startup Mission)",
+    "url": "https://startuptn.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-startinup-uttar-pradesh-startup-port-229",
+    "name": "StartInUP (Uttar Pradesh Startup Portal)",
+    "url": "https://startinup.up.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-istart-rajasthan-230",
+    "name": "iStart Rajasthan",
+    "url": "https://istart.rajasthan.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-fssai-foscos-official-food-business--232",
+    "name": "FSSAI FoSCoS (Official Food Business License)",
+    "url": "https://foscos.fssai.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-gst-portal-india-233",
+    "name": "GST Portal India",
+    "url": "https://www.gst.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mca21-company-llp-registration-234",
+    "name": "MCA21 — Company / LLP Registration",
+    "url": "https://www.mca.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ip-india-official-trademark-patent-f-235",
+    "name": "IP India (Official Trademark & Patent Filing)",
+    "url": "https://ipindia.gov.in/",
+    "parserType": "html_ai",
+    "category": "working_professional",
+    "sector": "Startups / MSME",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nmc-national-medical-commission-248",
+    "name": "NMC — National Medical Commission",
+    "url": "https://www.nmc.org.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nbems-national-board-of-examinations-249",
+    "name": "NBEMS — National Board of Examinations (NEET-PG/DNB)",
+    "url": "https://natboard.edu.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nta-neet-ug-official-portal-250",
+    "name": "NTA NEET-UG Official Portal",
+    "url": "https://neet.nta.nic.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-department-of-health-research-dhr-fe-251",
+    "name": "Department of Health Research (DHR) Fellowships",
+    "url": "https://dhr.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-dbt-wellcome-trust-india-alliance-fe-252",
+    "name": "DBT/Wellcome Trust India Alliance Fellowships",
+    "url": "https://www.indiaalliance.org/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-jipmer-academic-research-notices-253",
+    "name": "JIPMER Academic & Research Notices",
+    "url": "https://jipmer.edu.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pgimer-chandigarh-academic-fellowshi-254",
+    "name": "PGIMER Chandigarh Academic & Fellowships",
+    "url": "https://pgimer.edu.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-abha-ayushman-bharat-health-account-255",
+    "name": "ABHA — Ayushman Bharat Health Account",
+    "url": "https://abha.abdm.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-e-raktkosh-live-blood-bank-availabil-256",
+    "name": "e-RaktKosh (Live Blood Bank Availability India)",
+    "url": "https://eraktkosh.mohfw.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ni-kshay-poshan-yojana-tb-nutrition--257",
+    "name": "Ni-kshay Poshan Yojana (TB Nutrition ₹1,000/mo)",
+    "url": "https://nikshay.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-tele-manas-free-24x7-govt-mental-hea-258",
+    "name": "Tele-MANAS (Free 24x7 Govt Mental Health Helpline 14416)",
+    "url": "https://telemanas.mohfw.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-matru-vandana-yojana-maternity-be-259",
+    "name": "PM Matru Vandana Yojana (Maternity Benefit ₹5,000+)",
+    "url": "https://pmmvy.wcd.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-rashtriya-arogya-nidhi-ran-serious-i-260",
+    "name": "Rashtriya Arogya Nidhi (RAN — Serious Illness Aid)",
+    "url": "https://mohfw.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-ors-online-registration-system-aiims-261",
+    "name": "ORS — Online Registration System (AIIMS/Govt Hospitals)",
+    "url": "https://ors.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-notto-national-organ-tissue-transpla-262",
+    "name": "NOTTO — National Organ & Tissue Transplant",
+    "url": "https://notto.mohfw.gov.in/",
+    "parserType": "html_ai",
+    "category": "medical",
+    "sector": "Medical / Health",
+    "enabled": true
+  },
+  {
+    "id": "cat287-umang-unified-mobile-app-for-new-age-263",
+    "name": "UMANG — Unified Mobile App for New-Age Governance",
+    "url": "https://web.umang.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-digilocker-official-cloud-document-w-264",
+    "name": "DigiLocker (Official Cloud Document Wallet)",
+    "url": "https://www.digilocker.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-myaadhaar-uidai-self-service-portal-265",
+    "name": "MyAadhaar (UIDAI Self-Service Portal)",
+    "url": "https://myaadhaar.uidai.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-awas-yojana-urban-pmay-u-2-0-266",
+    "name": "PM Awas Yojana — Urban (PMAY-U 2.0)",
+    "url": "https://pmaymis.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-surya-ghar-muft-bijli-yojana-roof-267",
+    "name": "PM Surya Ghar: Muft Bijli Yojana (Rooftop Solar Subsidy)",
+    "url": "https://pmsuryaghar.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-ujjwala-yojana-2-0-free-lpg-conne-268",
+    "name": "PM Ujjwala Yojana 2.0 (Free LPG Connection)",
+    "url": "https://pmuy.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-nfsa-one-nation-one-ration-card-port-269",
+    "name": "NFSA — One Nation One Ration Card Portal",
+    "url": "https://nfsa.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-pm-jan-dhan-yojana-zero-balance-bank-270",
+    "name": "PM Jan Dhan Yojana (Zero-Balance Bank Account)",
+    "url": "https://pmjdy.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-jansuraksha-pmjjby-2l-life-pmsby-2l--271",
+    "name": "JanSuraksha (PMJJBY ₹2L Life & PMSBY ₹2L Accident Cover)",
+    "url": "https://www.jansuraksha.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-national-consumer-helpline-1915-272",
+    "name": "National Consumer Helpline (1915)",
+    "url": "https://consumerhelpline.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-national-cyber-crime-reporting-porta-273",
+    "name": "National Cyber Crime Reporting Portal (1930)",
+    "url": "https://cybercrime.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-sanchar-saathi-block-lost-phone-chec-274",
+    "name": "Sanchar Saathi (Block Lost Phone / Check SIMs)",
+    "url": "https://sancharsaathi.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-cpgrams-central-govt-public-grievanc-275",
+    "name": "CPGRAMS — Central Govt Public Grievance Portal",
+    "url": "https://pgportal.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-rti-online-right-to-information-port-276",
+    "name": "RTI Online (Right to Information Portal)",
+    "url": "https://rtionline.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-beti-bachao-beti-padhao-mission-shak-277",
+    "name": "Beti Bachao Beti Padhao / Mission Shakti (WCD)",
+    "url": "https://wcd.nic.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mp-ladli-behna-yojana-madhya-pradesh-278",
+    "name": "MP Ladli Behna Yojana (Madhya Pradesh)",
+    "url": "https://cmladlibahna.mp.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mp-e-district-cm-helpline-181-279",
+    "name": "MP e-District / CM Helpline 181",
+    "url": "https://mpedistrict.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-mahila-samman-savings-certificate-in-280",
+    "name": "Mahila Samman Savings Certificate (India Post)",
+    "url": "https://www.indiapost.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-depwd-national-handicapped-finance-n-281",
+    "name": "Depwd — National Handicapped Finance (NHFDC) Loans",
+    "url": "https://www.nhfdc.nic.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-parivahan-sewa-dl-rc-vehicle-service-283",
+    "name": "Parivahan Sewa (DL, RC & Vehicle Services)",
+    "url": "https://parivahan.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-passport-seva-official-mea-portal-284",
+    "name": "Passport Seva (Official MEA Portal)",
+    "url": "https://www.passportindia.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-voters-service-portal-eci-285",
+    "name": "Voters' Service Portal (ECI)",
+    "url": "https://voters.eci.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-bhashini-govt-ai-indian-language-tra-286",
+    "name": "BHASHINI (Govt AI Indian Language Translation)",
+    "url": "https://bhashini.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  },
+  {
+    "id": "cat287-data-gov-in-open-government-data-pla-287",
+    "name": "data.gov.in (Open Government Data Platform India)",
+    "url": "https://www.data.gov.in/",
+    "parserType": "html_ai",
+    "category": "other",
+    "sector": "Public / Govt",
+    "enabled": true
+  }
+]
